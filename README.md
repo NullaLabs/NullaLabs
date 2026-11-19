@@ -67,6 +67,8 @@ source-available under its own license; it is not MIT.
 - Bézier/vector generation and font assembly
 - Local workflow with test-backed release metadata
 
+[Source repository](https://github.com/NullaLabs/FONTS-FORGE-by-Ethernium)
+
 </td>
 <td width="42%" valign="middle">
   <img src="logo-fontforge.png?v=512" alt="Fonts Forge by Ethernium" width="100%" />
@@ -85,15 +87,16 @@ source-available under its own license; it is not MIT.
 </td>
 <td width="58%" valign="middle">
 
-**Local-first browser capture and real media processing**
+**Local-first capture studio, real browser transcoding & forensic optical inspection**
 
-Screen/tab capture plus WebM, MP4 and GIF processing with Lanczos scaling.
-Neural upscaling is not performed by the browser; an authorized operator may
-hand a saved master to a separate private companion.
+Unified local-first video studio combining two verified tiers with zero cloud uploads:
 
-- Browser-native capture
-- Real transcoding and GIF encoding paths
-- Explicit boundary between deterministic scaling and private AI tooling
+- **In-browser studio (`Zero-Install`)**: Screen/tab capture, 2-pass WebGL Lanczos-3 + Contrast Adaptive Sharpening (`CAS`), pure-JS `GIF89a` encoder (median-cut, Floyd–Steinberg, LZW, sub-rectangle delta under `< 14.8 MB`), multi-layer `<path>` SVG vectorizer, target-budget compressor, IndexedDB vault, and the **Forensic Optical Inspector** (`SPLIT A/B`, `Δ ×8` pixel-delta heatmap, `SIDE×SIDE`, `1×–8×` optical loupe, frame-step `-1f/+1f`, live Sobel + Laplacian edge sharpness and RGB delta telemetry).
+- **Optional local GPU daemon (`127.0.0.1:3370`) & companion boundary**: Unlocks zero-RAM-limit WebSocket disk capture (`/ws/capture`), lossless `/trim`, hardware `h264_nvenc`/`amf`/`qsv` encoding, AMD FidelityFX `cas`, 4× Real-ESRGAN Vulkan super-resolution, 2× RIFE v4.6 Vulkan motion interpolation (`30 → 60 fps`), and a reproducible Ground-Truth benchmark (`npm run benchmark` measuring SSIM, PSNR, VMAF, FPS drift, audio preservation, and zero temp leaks). When local neural binaries are absent, KAPTURA never simulates AI — it runs mathematical scaling or hands off the untouched master with a signed CLI command.
+
+[Launch Live Studio](https://nullalabs.github.io/KAPTURA-by-Ethernium/) ·
+[Source repository](https://github.com/NullaLabs/KAPTURA-by-Ethernium) ·
+[Empirical Benchmark Proof](https://github.com/NullaLabs/KAPTURA-by-Ethernium/blob/main/BENCHMARK_PROOF.md)
 
 </td>
 </tr>
@@ -336,7 +339,7 @@ without trusting the presentation.
   <img src="Nemeth-mark.png" alt="Nemeth Corp visual identity" width="110" />
   <br/><br/>
   <h3>NEMETH CORP.</h3>
-  <sub><strong>NEMETH CORP. // NULLALABS</strong> · Public profile contract reviewed 2026-10-17</sub>
+  <sub><strong>NEMETH CORP. // NULLALABS</strong> · Public profile contract reviewed 2026-11-19</sub>
 </div>
 
 

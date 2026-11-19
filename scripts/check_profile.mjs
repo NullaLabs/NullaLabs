@@ -19,12 +19,12 @@ for (const forbidden of [
 }
 
 for (const requiredReference of [
-  'https://pypi.org/project/chronolith-pro/',
-  'https://pypi.org/project/seneschal/',
   'https://github.com/NullaLabs/FONTS-FORGE-by-Ethernium',
   'https://github.com/NullaLabs/KAPTURA-by-Ethernium',
-  'https://github.com/NullaLabs/SCRIBA-by-Ethernium',
+  'https://nullalabs.github.io/KAPTURA-by-Ethernium/',
+  'https://github.com/NullaLabs/KAPTURA-by-Ethernium/blob/main/BENCHMARK_PROOF.md',
   'https://github.com/NullaLabs/RYODAN-ART-CONTEST',
+  'https://nullalabs.github.io/NullaLabs/demo/',
   'Sovereign Custody Pipeline & Holonic Architecture',
 ]) {
   assert.ok(readme.includes(requiredReference), `missing required profile reference: ${requiredReference}`);
