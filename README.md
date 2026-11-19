@@ -26,11 +26,11 @@
 KNOWLEDGE IS NOT INDIVIDUAL BUT OF THE EXPANSION ITSELF // 
 A NEW ERA IS ARRIVING
 
-## Ethernium :: NullaLabs
+## Nemeth Corp. :: NullaLabs :: Ethernium
 
-**NullaLabs** is the personal research and engineering identity behind
-**Ethernium**: local-first software, bounded automation, explicit authority and
-claims that remain proportional to reproducible evidence.
+- **Nemeth Corp.** is the overarching parent holding and sovereign brand architecture encompassing the entire organization, IP, and long-term direction.
+- **NullaLabs** is the independent R&D, engineering, and governance laboratory building deterministic systems, bounded automation, and reproducible evidence gates.
+- **Ethernium** is the public-facing transmedia technology platform and creative universe uniting **Art, Web3, Lore, Technology, AI, and Local-First Tools** (`KAPTURA`, `Fonts Forge`, `Ryodan`, `KPRverse`) while keeping technical claims proportional to reproducible proof.
 
 The profile deliberately separates three things:
 
