@@ -1,136 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="title desc">
-  <title id="title">Ethernium ecosystem overview</title>
-  <desc id="desc">A public-facing overview connecting Steve Blackbeard as creator, NullaLabs as a research and engineering space, and Ethernium as the technology and creative ecosystem.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#080D17"/>
-      <stop offset="0.55" stop-color="#070A12"/>
-      <stop offset="1" stop-color="#0B1020"/>
-    </linearGradient>
-    <linearGradient id="cyanViolet" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00E7F5"/>
-      <stop offset="1" stop-color="#865BFF"/>
-    </linearGradient>
-    <linearGradient id="etherniumGlow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#082B37"/>
-      <stop offset="0.55" stop-color="#11172D"/>
-      <stop offset="1" stop-color="#20113B"/>
-    </linearGradient>
-    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00E89A"/>
-      <stop offset="1" stop-color="#7CFFCB"/>
-    </linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#7890AE" stroke-opacity=".08" stroke-width="1"/>
-      <circle cx="0" cy="0" r="1.2" fill="#8BA4C2" fill-opacity=".14"/>
-    </pattern>
-    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="7" result="blur"/>
-      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.00 0 0 0 0 0.75 0 0 0 0 1.00 0 0 0 .28 0"/>
-      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <style>
-      .mono{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
-      .sans{font-family:Inter,Arial,Helvetica,sans-serif}
-      .eyebrow{font-size:12px;font-weight:700;letter-spacing:2.2px;fill:#91A4BD}
-      .heading{font-size:25px;font-weight:800;letter-spacing:1.1px;fill:#F3F7FF}
-      .sub{font-size:14px;font-weight:500;fill:#A9B8CC}
-      .small{font-size:11px;font-weight:700;letter-spacing:1.4px;fill:#8FA5BF}
-      .domain{font-size:13px;font-weight:750;letter-spacing:.7px;fill:#E6EFFB}
-      .micro{font-size:10px;font-weight:600;letter-spacing:1.2px;fill:#8094AD}
-    </style>
-  </defs>
-
-  <rect x="1" y="1" width="1198" height="588" rx="22" fill="url(#bg)" stroke="#27364B" stroke-width="2"/>
-  <rect x="2" y="2" width="1196" height="586" rx="21" fill="url(#grid)"/>
-  <path d="M28 90H1172" stroke="#53647B" stroke-opacity=".35"/>
-  <path d="M34 34H86M34 34V86M1166 34H1114M1166 34V86M34 556H86M34 556V504M1166 556H1114M1166 556V504" fill="none" stroke="url(#cyanViolet)" stroke-width="2" opacity=".85"/>
-
-  <text x="54" y="52" class="mono eyebrow">ETHERNIUM / ECOSYSTEM AT A GLANCE</text>
-  <text x="54" y="76" class="sans" font-size="13" fill="#D4DDEC">A shared direction across creation, research and digital experiences</text>
-  <g transform="translate(1008 42)">
-    <rect width="138" height="28" rx="14" fill="#0B1720" stroke="#1C695B"/>
-    <circle cx="16" cy="14" r="4" fill="#00E89A"/>
-    <text x="29" y="18" class="mono" font-size="10" font-weight="700" letter-spacing="1" fill="#92F5CD">PUBLIC OVERVIEW</text>
-  </g>
-
-  <!-- Creator card -->
-  <g>
-    <rect x="64" y="124" width="470" height="126" rx="15" fill="#0C1421" stroke="#1D8FA5" stroke-opacity=".8"/>
-    <rect x="64" y="124" width="4" height="126" rx="2" fill="#00DDF0"/>
-    <circle cx="112" cy="170" r="25" fill="#0D2634" stroke="#00DDF0" stroke-opacity=".75"/>
-    <path d="M99 170h26M112 157v26M103 161l18 18M121 161l-18 18" stroke="#67EAF4" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
-    <text x="154" y="158" class="mono small" fill="#48DCEB">CREATOR / DIRECTION</text>
-    <text x="154" y="190" class="sans heading">STEVE BLACKBEARD</text>
-    <text x="154" y="216" class="sans sub">Vision, creation and the direction behind the work</text>
-    <text x="500" y="234" text-anchor="end" class="mono micro">X / @STEVEBLACKBEARD</text>
-  </g>
-
-  <!-- Research card -->
-  <g>
-    <rect x="666" y="124" width="470" height="126" rx="15" fill="#111022" stroke="#7650B8" stroke-opacity=".85"/>
-    <rect x="666" y="124" width="4" height="126" rx="2" fill="#966BFF"/>
-    <circle cx="714" cy="170" r="25" fill="#20163D" stroke="#966BFF" stroke-opacity=".85"/>
-    <circle cx="706" cy="163" r="4" fill="#C7B4FF"/>
-    <circle cx="722" cy="163" r="4" fill="#966BFF"/>
-    <circle cx="714" cy="179" r="4" fill="#C7B4FF"/>
-    <path d="M709 165l3 10M719 165l-3 10M710 163h8" stroke="#B9A1FF" stroke-width="1.5" fill="none"/>
-    <text x="756" y="158" class="mono small" fill="#B89AFF">RESEARCH / ENGINEERING</text>
-    <text x="756" y="190" class="sans heading">NULLALABS</text>
-    <text x="756" y="216" class="sans sub">Research, engineering and careful experimentation</text>
-    <text x="1102" y="234" text-anchor="end" class="mono micro">R&amp;D ENVIRONMENT</text>
-  </g>
-
-  <!-- Connections -->
-  <path d="M299 250V276Q299 292 315 292H565V314" fill="none" stroke="#00DDF0" stroke-width="2" stroke-opacity=".78"/>
-  <path d="M901 250V276Q901 292 885 292H635V314" fill="none" stroke="#966BFF" stroke-width="2" stroke-opacity=".78"/>
-  <circle cx="299" cy="250" r="4" fill="#00DDF0" filter="url(#softGlow)"/>
-  <circle cx="901" cy="250" r="4" fill="#966BFF" filter="url(#softGlow)"/>
-  <circle cx="600" cy="314" r="5" fill="#D3E8FF" filter="url(#softGlow)"/>
-
-  <!-- Ethernium focal card -->
-  <g>
-    <rect x="222" y="314" width="756" height="130" rx="18" fill="url(#etherniumGlow)" stroke="url(#cyanViolet)" stroke-width="1.8"/>
-    <rect x="229" y="321" width="742" height="116" rx="13" fill="none" stroke="#B6D6F3" stroke-opacity=".13"/>
-    <text x="260" y="348" class="mono small" fill="#72E8F0">THE ECOSYSTEM</text>
-    <text x="260" y="383" class="sans" font-size="34" font-weight="850" letter-spacing="2" fill="#FFFFFF">ETHERNIUM</text>
-    <text x="260" y="411" class="sans sub">A technology and creative ecosystem — not a single application</text>
-    <g transform="translate(785 342)">
-      <rect width="154" height="29" rx="14.5" fill="#0A2926" stroke="#1A8D69"/>
-      <circle cx="15" cy="14.5" r="4" fill="#00E89A"/>
-      <text x="28" y="19" class="mono" font-size="10" font-weight="700" letter-spacing=".9" fill="#9AF3CF">PLATFORM IN DEVELOPMENT</text>
-    </g>
-    <text x="939" y="414" text-anchor="end" class="mono" font-size="12" fill="#75EAF0">ETHERNIUM.IO</text>
-  </g>
-
-  <!-- Domain rail -->
-  <path d="M600 444V466" stroke="url(#cyanViolet)" stroke-width="2"/>
-  <circle cx="600" cy="466" r="4" fill="#8DEDF2"/>
-  <text x="54" y="482" class="mono small">CONNECTED AREAS</text>
-
-  <g transform="translate(54 498)">
-    <rect width="252" height="54" rx="11" fill="#0C1522" stroke="#294358"/>
-    <path d="M18 18h18v18H18zM23 23h8v8h-8z" fill="none" stroke="#55DBE8" stroke-width="1.4"/>
-    <text x="50" y="32" class="sans domain">DIGITAL PRODUCTS &amp; SOFTWARE</text>
-  </g>
-  <g transform="translate(321 498)">
-    <rect width="252" height="54" rx="11" fill="#101426" stroke="#40345F"/>
-    <circle cx="27" cy="27" r="10" fill="none" stroke="#B59AFF" stroke-width="1.4"/>
-    <path d="M27 17v20M17 27h20M20 20l14 14M34 20L20 34" stroke="#B59AFF" stroke-width="1"/>
-    <text x="50" y="32" class="sans domain">AI &amp; INTELLIGENT TOOLS</text>
-  </g>
-  <g transform="translate(588 498)">
-    <rect width="252" height="54" rx="11" fill="#0C1920" stroke="#28604E"/>
-    <path d="M17 34l10-17 10 17z" fill="none" stroke="#6DEBB8" stroke-width="1.5"/>
-    <path d="M27 24v7M27 35h.1" stroke="#6DEBB8" stroke-width="1.5" stroke-linecap="round"/>
-    <text x="50" y="32" class="sans domain">SECURITY-MINDED DESIGN</text>
-  </g>
-  <g transform="translate(855 498)">
-    <rect width="291" height="54" rx="11" fill="#171323" stroke="#57436F"/>
-    <path d="M17 34l10-17 10 17M20 28h14" fill="none" stroke="#C4A3FF" stroke-width="1.5"/>
-    <text x="50" y="32" class="sans domain">CREATIVE &amp; INTERACTIVE WORK</text>
-  </g>
-
-  <text x="600" y="575" text-anchor="middle" class="mono micro">SELECTED PUBLIC VIEW · NOT A TECHNICAL OR INTERNAL ARCHITECTURE DIAGRAM</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="t d">
+<title id="t">Nemeth Corp. public brand architecture</title>
+<desc id="d">Steve Blackbeard, Founder and CEO of Nemeth Corp.; NullaLabs as its research and engineering lab; Ethernium as its technology and creative ecosystem and public platform.</desc>
+<defs>
+ <linearGradient id="obs" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142138"/><stop offset=".28" stop-color="#080D1A"/><stop offset=".72" stop-color="#03050A"/><stop offset="1" stop-color="#091020"/></linearGradient>
+ <linearGradient id="bev" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00F0FF"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#7000FF"/></linearGradient>
+ <linearGradient id="tri" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00F0FF"/><stop offset=".52" stop-color="#7000FF"/><stop offset="1" stop-color="#00FF9D"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B2834"/><stop offset="1" stop-color="#03070D"/></linearGradient>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25163F"/><stop offset="1" stop-color="#05060D"/></linearGradient>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#9BB1CC" stroke-opacity=".07"/><circle r="1" fill="#B5C7DF" fill-opacity=".12"/></pattern>
+ <filter id="shadow" x="-25%" y="-30%" width="150%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <style>
+ .m{font-family:'Fira Code',Consolas,monospace}.s{font-family:'Orbitron',Arial,sans-serif}
+ .ey{font-size:12px;font-weight:700;letter-spacing:2px;fill:#91A6C0}.big{font-size:25px;font-weight:900;letter-spacing:2px;fill:#FFF}
+ .sub{font-size:12px;font-weight:500;fill:#A5B4C7}.micro{font-size:9px;font-weight:700;letter-spacing:1.5px;fill:#8195AD}
+ </style>
+</defs>
+<rect x="1.5" y="1.5" width="1197" height="617" rx="20" fill="url(#obs)" stroke="#010204" stroke-width="3"/>
+<rect x="5" y="5" width="1190" height="610" rx="16" fill="none" stroke="url(#bev)" stroke-width="1.8"/>
+<rect x="9" y="9" width="1182" height="602" rx="13" fill="none" stroke="#FFF" stroke-opacity=".2"/>
+<rect x="12" y="12" width="1176" height="596" rx="10" fill="url(#grid)"/>
+<path d="M24 24h48M24 24v48M1176 24h-48M1176 24v48M24 596h48M24 596v-48M1176 596h-48M1176 596v-48" fill="none" stroke="url(#tri)" stroke-width="2.5"/>
+<text x="48" y="49" class="m ey">NEMETH CORP. / CORPORATE BRAND ARCHITECTURE</text>
+<text x="48" y="73" class="m" font-size="11" letter-spacing="1" fill="#D2DCE9">ONE UMBRELLA · DISTINCT IDENTITIES · SHARED DIRECTION</text>
+<g transform="translate(1020 34)"><rect width="132" height="27" rx="7" fill="#03070D" stroke="#2C465F"/><rect x="2" y="2" width="128" height="23" rx="5" fill="none" stroke="url(#bev)" stroke-opacity=".65"/><circle cx="14" cy="13.5" r="3.2" fill="#00FF9D" filter="url(#glow)"/><text x="25" y="17" class="m" font-size="9" font-weight="700" letter-spacing="1" fill="#B5C7D9">PUBLIC VIEW</text></g>
+<g filter="url(#shadow)">
+ <rect x="190" y="102" width="820" height="78" rx="12" fill="#03070D" stroke="#26364B" stroke-width="3"/>
+ <rect x="193" y="105" width="814" height="72" rx="9" fill="none" stroke="url(#bev)" stroke-width="1.3"/>
+ <rect x="198" y="110" width="804" height="62" rx="7" fill="none" stroke="#FFF" stroke-opacity=".16"/>
+ <text x="600" y="130" text-anchor="middle" class="m micro">FOUNDER &amp; CEO</text>
+ <text x="600" y="158" text-anchor="middle" class="s big">STEVE BLACKBEARD</text>
+ <text x="600" y="171" text-anchor="middle" class="m" font-size="9" letter-spacing="1.3" fill="#00E5FF">NEMETH CORP. · @STEVEBLACKBEARD</text>
+</g>
+<path d="M600 180v25" stroke="url(#bev)" stroke-width="2"/>
+<circle cx="600" cy="205" r="4" fill="#00F0FF" filter="url(#glow)"/>
+<g filter="url(#shadow)">
+ <rect x="350" y="216" width="500" height="88" rx="14" fill="#050911" stroke="#24354A" stroke-width="3"/>
+ <rect x="353" y="219" width="494" height="82" rx="11" fill="none" stroke="url(#bev)" stroke-width="1.7"/>
+ <rect x="358" y="224" width="484" height="72" rx="8" fill="none" stroke="#FFF" stroke-opacity=".18"/>
+ <text x="600" y="246" text-anchor="middle" class="m micro">PARENT COMPANY / CORPORATE UMBRELLA</text>
+ <text x="600" y="278" text-anchor="middle" class="s" font-size="27" font-weight="900" letter-spacing="2.5" fill="#FFF">NEMETH CORP.</text>
+ <text x="600" y="294" text-anchor="middle" class="m" font-size="8.5" letter-spacing="1.4" fill="#00FF9D">THE ORGANIZATION BEHIND THE ECOSYSTEM</text>
+</g>
+<path d="M600 304v24H305v20M600 328h590v20" fill="none" stroke="#8295AA" stroke-opacity=".75" stroke-width="1.6"/>
+<circle cx="305" cy="348" r="4" fill="#00F0FF" filter="url(#glow)"/><circle cx="895" cy="348" r="4" fill="#966BFF" filter="url(#glow)"/>
+<g filter="url(#shadow)">
+ <rect x="85" y="360" width="440" height="126" rx="14" fill="url(#cyan)" stroke="#154454" stroke-width="2.5"/>
+ <rect x="88" y="363" width="434" height="120" rx="11" fill="none" stroke="#00F0FF" stroke-opacity=".8" stroke-width="1.5"/>
+ <rect x="94" y="369" width="422" height="108" rx="8" fill="none" stroke="#FFF" stroke-opacity=".17"/>
+ <path d="M105 380h24M105 380v24M505 380h-24M505 380v24" fill="none" stroke="#00F0FF" stroke-width="1.5"/>
+ <text x="305" y="397" text-anchor="middle" class="m micro" fill="#53DCEB">RESEARCH &amp; ENGINEERING</text>
+ <text x="305" y="433" text-anchor="middle" class="s" font-size="23" font-weight="900" letter-spacing="1.7" fill="#FFF">NULLALABS</text>
+ <text x="305" y="458" text-anchor="middle" class="s sub">Research, development &amp; experimentation</text>
+ <text x="305" y="474" text-anchor="middle" class="m micro">ENGINEERING LAB</text>
+</g>
+<g filter="url(#shadow)">
+ <rect x="675" y="360" width="440" height="126" rx="14" fill="url(#violet)" stroke="#4B3374" stroke-width="2.5"/>
+ <rect x="678" y="363" width="434" height="120" rx="11" fill="none" stroke="#966BFF" stroke-opacity=".85" stroke-width="1.5"/>
+ <rect x="684" y="369" width="422" height="108" rx="8" fill="none" stroke="#FFF" stroke-opacity=".17"/>
+ <path d="M695 380h24M695 380v24M1095 380h-24M1095 380v24" fill="none" stroke="#966BFF" stroke-width="1.5"/>
+ <text x="895" y="397" text-anchor="middle" class="m micro" fill="#B9A0FF">TECHNOLOGY &amp; CREATIVE ECOSYSTEM</text>
+ <text x="895" y="433" text-anchor="middle" class="s" font-size="23" font-weight="900" letter-spacing="1.7" fill="#FFF">ETHERNIUM</text>
+ <text x="895" y="458" text-anchor="middle" class="s sub">Digital products, tools &amp; experiences</text>
+ <text x="895" y="474" text-anchor="middle" class="m micro">PUBLIC PLATFORM · ETHERNIUM.IO</text>
+</g>
+<path d="M305 486v28h590v-28M600 514v24" fill="none" stroke="url(#tri)" stroke-width="1.5" stroke-opacity=".85"/>
+<text x="600" y="563" text-anchor="middle" class="m" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#B8C8DA">CONNECTED THROUGH A SHARED CREATIVE &amp; TECHNOLOGICAL DIRECTION</text>
+<text x="600" y="588" text-anchor="middle" class="m micro">PUBLIC BRAND MAP · NOT AN INTERNAL OR TECHNICAL SYSTEM DIAGRAM</text>
 </svg>
