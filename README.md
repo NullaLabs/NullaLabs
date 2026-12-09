@@ -180,7 +180,7 @@ A creative experience developed for the Ryodan art contest, combining digital ar
 
 **An interactive experience in the KPR universe.**
 
-[Explore the public experience](https://ethernium.io/Experiences/Steveblackbeard/KPR/LegacyOfRebirth/)
+[Explore the public experience](https://ethernium.io/Experiences/Steveblackbeard/KPR/)
 
 ---
 
@@ -198,7 +198,7 @@ A creative experience developed for the Ryodan art contest, combining digital ar
     <img src="particle-periodic-table-au.gif?v=512" alt="Interactive periodic table visualization" width="100%" />
   </a>
   <p><sub>Interactive scientific visualization · Explore the public 3D experience.</sub></p>
-  <p><a href="https://nullalabs.github.io/NullaLabs/demo/" target="_blank" rel="noopener noreferrer">Open public demo</a> · <a href="demo/ARCHITECTURE.md">Public demo documentation</a></p>
+  <p><a href="https://nullalabs.github.io/NullaLabs/demo/" target="_blank" rel="noopener noreferrer">Open public demo</a></p>
 </div>
 
 ---
