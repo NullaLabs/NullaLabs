@@ -1,7 +1,22 @@
-<!-- NULLALABS PUBLIC PROFILE -->
+<!-- NEMETH CORP. / NULLALABS / ETHERNIUM — PUBLIC SYSTEMS ATLAS -->
 <div align="center">
 
-  <img src="header-ethernium-v10.svg?v=512" alt="Ethernium / NullaLabs" width="92%" />
+  <img src="header-ethernium-v10.svg?v=512" alt="Ethernium / NullaLabs — original visual identity" width="92%" />
+
+  <br/><br/>
+
+  <img src="Nemeth-mark.png" alt="Nemeth Corp. official mark" width="112" />
+
+  <h1>NEMETH CORP.</h1>
+  <h2>STEVE BLACKBEARD</h2>
+  <p><strong>Founder &amp; CEO · Nemeth Corp.</strong></p>
+  <p>
+    <a href="https://x.com/SteveBlackbeard" target="_blank" rel="noopener noreferrer">@SteveBlackbeard</a>
+    &nbsp;·&nbsp;
+    <a href="https://ethernium.io" target="_blank" rel="noopener noreferrer">ETHERNIUM.IO</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/NullaLabs" target="_blank" rel="noopener noreferrer">NULLALABS</a>
+  </p>
 
   <p>
     <code>[ LOCAL-FIRST ]</code> &nbsp;•&nbsp;
@@ -15,63 +30,140 @@
   </p>
 
   <p align="center">
-    <a href="https://nullalabs.github.io/NullaLabs/demo/" target="_blank" title="Launch IUPAC 3D Molecular &amp; Nuclear Platform">
-      <img src="badge-launch.svg?v=512" alt="Launch Live 3D Scientific Demo" width="420" />
+    <a href="https://ethernium.io" target="_blank" rel="noopener noreferrer" title="Explore Ethernium">
+      <img src="assets/profile-v2/launch-ethernium.svg" alt="Explore Ethernium.io" width="420" />
     </a>
   </p>
-  
+
 </div>
 
 ---
-KNOWLEDGE IS NOT INDIVIDUAL BUT OF THE EXPANSION ITSELF // 
-A NEW ERA IS ARRIVING
+
+<div align="center">
+
+  <strong>KNOWLEDGE IS NOT INDIVIDUAL BUT OF THE EXPANSION ITSELF //</strong>
+
+  <h3>A NEW ERA IS ARRIVING</h3>
+
+  <sub>One vision. Distinct identities. A universe of technology, creativity and purposeful digital experiences.</sub>
+
+</div>
 
 ## Nemeth Corp. :: NullaLabs :: Ethernium
 
-- **Nemeth Corp.** is the overarching parent holding and sovereign brand architecture encompassing the entire organization, IP, and long-term direction.
-- **NullaLabs** is the independent R&D, engineering, and governance laboratory building deterministic systems, bounded automation, and reproducible evidence gates.
-- **Ethernium** is the public-facing transmedia technology platform and creative universe uniting **Art, Web3, Lore, Technology, AI, and Local-First Tools** (`KAPTURA`, `Fonts Forge`, `Ryodan`, `KPRverse`) while keeping technical claims proportional to reproducible proof.
+**Nemeth Corp.** is the parent company and corporate umbrella under which this ecosystem is founded, directed and developed. **Steve Blackbeard is its Founder &amp; CEO**, responsible for its vision, direction and long-term development.
 
-The profile deliberately separates three things:
+The ecosystem has three complementary layers:
 
-| Surface | Meaning | Evidence boundary |
-| :--- | :--- | :--- |
-| **Public software** | Repositories and packages that can be inspected now | Source, tests and releases are linked below |
-| **Private engineering** | Active ecosystem components under controlled development | A name or diagram is not a public release |
-| **Visual research** | Interface language, shaders and interaction studies | Visual artifacts are not physical or scientific proof |
+<table>
+<tr>
+<td width="33%" align="center" valign="middle">
+  <img src="Nemeth-mark.png" alt="Nemeth Corp. official logo" width="112" />
+  <h3>NEMETH CORP.</h3>
+  <sub>Parent company · Corporate identity · Shared direction</sub>
+</td>
+<td width="33%" align="center" valign="middle">
+  <h3>NULLALABS</h3>
+  <sub>Research · Engineering · Development · Experimentation</sub>
+</td>
+<td width="33%" align="center" valign="middle">
+  <img src="ethernium-brand-logo1-cropped.png" alt="Ethernium official brand logo" width="170" />
+  <h3>ETHERNIUM</h3>
+  <sub>Technology ecosystem · Digital products · Creative experiences</sub>
+</td>
+</tr>
+</table>
+
+- **Nemeth Corp.** — the parent organization and umbrella brand connecting the work, its identities and its long-term direction.
+- **NullaLabs** — the research and engineering environment where ideas are explored, software is built and systems are developed.
+- **Ethernium** — the technology and creative ecosystem connecting digital products, software, intelligent tools, art, interactive media, Web3, lore and research.
+
+**The distinction matters:** Ethernium is larger than ethernium.io. The website is its public-facing platform and meeting point; the ecosystem also includes projects, products and experiences that can evolve independently while sharing a common identity.
 
 <div align="center">
-  <a href="https://nullalabs.github.io/NullaLabs/demo/" target="_blank" title="Explore Interactive 3D Platform">
-    <img src="particle-public-projects.gif?v=512" alt="Visual index of NullaLabs public projects" width="100%" />
-  </a>
-  <p><sub>Engineering surface — independently inspectable systems, packages and tools. Click to explore interactive 3D platform.</sub></p>
+  <img src="assets/profile-v2/ecosystem-atlas.svg" alt="Public brand architecture: Steve Blackbeard, Nemeth Corp., NullaLabs and Ethernium" width="100%" />
+  <p><sub>Public brand map · A guide to identities and purpose, not an internal architecture diagram.</sub></p>
 </div>
+
+## What is Ethernium?
+
+**ETHERNIUM is an evolving technology and creative ecosystem built to bring useful digital products and meaningful experiences together under one connected universe.**
+
+It is not simply a website, one application or a group of unrelated repositories. It is a shared environment for creating, connecting and presenting work across several disciplines:
+
+- **Software &amp; digital products** — applications, utilities and tools designed around practical use.
+- **Creative technology &amp; interactive media** — digital art, visual systems, immersive experiences and experimentation.
+- **AI &amp; intelligent tools** — thoughtful applications of automation and computational assistance.
+- **Security-minded design** — privacy, resilience, user control and responsible engineering as design considerations.
+- **Research &amp; exploration** — ideas tested through prototypes, public work and ongoing investigation.
+
+<div align="center">
+  <img src="assets/profile-v2/ethernium-domains.svg" alt="Ethernium areas of exploration: software, creative media, AI tools, security-minded design and research" width="100%" />
+</div>
+
+The public platform is [**ETHERNIUM.IO**](https://ethernium.io). It is the central access point for selected projects and experiences as the ecosystem continues to develop.
+
+## Public work & selected projects
+
+The projects below are a curated public selection, not a complete inventory of Nemeth Corp. or Ethernium. Each identity keeps its own purpose and, where available, its official logo. Private initiatives, unpublished components and implementation details are intentionally not catalogued here.
 
 ---
 
-## Public systems
-
-### 03 // Fonts Forge
+### 01 // CHRONOLITH
 
 <table>
 <tr>
 <td width="58%" valign="middle">
 
-**Raster-specimen to OpenType tooling**
+**Continuity, integrity and verifiable records for long-running digital work**
 
-Automatic layout detection, vector generation, a local studio and regression
-tests for producing TTF/WOFF/WOFF2 artifacts. The repository is
-source-available under its own license; it is not MIT.
+Chronolith explores ways to preserve project context and make the history of digital work easier to inspect and verify. Its focus is continuity, traceability and evidence-aware workflows.
 
-- Raster layout analysis and glyph extraction
-- Bézier/vector generation and font assembly
-- Local workflow with test-backed release metadata
-
-[Source repository](https://github.com/NullaLabs/FONTS-FORGE-by-Ethernium)
+<sub>Selected work within the Ethernium ecosystem · Some components remain proprietary or under development.</sub>
 
 </td>
 <td width="42%" valign="middle">
-  <img src="logo-fontforge.png?v=512" alt="Fonts Forge by Ethernium" width="100%" />
+  <img src="logo-chronolith.png" alt="Chronolith official project logo" width="100%" />
+</td>
+</tr>
+</table>
+
+---
+
+### 02 // SENESCHAL
+
+<table>
+<tr>
+<td width="42%" valign="middle">
+  <img src="logo-seneschal.png" alt="Seneschal official project logo" width="100%" />
+</td>
+<td width="58%" valign="middle">
+
+**Context-aware support for safer and more deliberate AI workflows**
+
+Seneschal is focused on helping evaluate context, workflow boundaries and potential risks before an AI-assisted process proceeds. It is designed as a consultative layer rather than a substitute for authorized execution or human responsibility.
+
+</td>
+</tr>
+</table>
+
+---
+
+### 03 // FONTS FORGE
+
+<table>
+<tr>
+<td width="58%" valign="middle">
+
+**Digital typography design and font-making tools**
+
+Fonts Forge explores workflows for turning visual and typographic material into usable digital fonts, bringing creative tooling and practical typography into the Ethernium ecosystem.
+
+[Public source repository](https://github.com/NullaLabs/FONTS-FORGE-by-Ethernium)
+
+</td>
+<td width="42%" valign="middle">
+  <img src="logo-fontforge.png?v=512" alt="Fonts Forge official project logo" width="100%" />
 </td>
 </tr>
 </table>
@@ -83,20 +175,16 @@ source-available under its own license; it is not MIT.
 <table>
 <tr>
 <td width="42%" valign="middle">
-  <img src="logo-kaptura.png?v=512" alt="KAPTURA by Ethernium" width="100%" />
+  <img src="logo-kaptura.png?v=512" alt="KAPTURA official project logo" width="100%" />
 </td>
 <td width="58%" valign="middle">
 
-**Local-first capture studio, real browser transcoding & forensic optical inspection**
+**Local-first media capture and creative studio**
 
-Unified local-first video studio combining two verified tiers with zero cloud uploads:
+KAPTURA brings capture, media processing and visual inspection into a user-oriented workspace, with an emphasis on local workflows and control over creative material.
 
-- **In-browser studio (`Zero-Install`)**: Screen/tab capture, 2-pass WebGL Lanczos-3 + Contrast Adaptive Sharpening (`CAS`), pure-JS `GIF89a` encoder (median-cut, Floyd–Steinberg, LZW, sub-rectangle delta under `< 14.8 MB`), multi-layer `<path>` SVG vectorizer, target-budget compressor, IndexedDB vault, and the **Forensic Optical Inspector** (`SPLIT A/B`, `Δ ×8` pixel-delta heatmap, `SIDE×SIDE`, `1×–8×` optical loupe, frame-step `-1f/+1f`, live Sobel + Laplacian edge sharpness and RGB delta telemetry).
-- **Optional local GPU daemon (`127.0.0.1:3370`) & companion boundary**: Unlocks zero-RAM-limit WebSocket disk capture (`/ws/capture`), lossless `/trim`, hardware `h264_nvenc`/`amf`/`qsv` encoding, AMD FidelityFX `cas`, 4× Real-ESRGAN Vulkan super-resolution, 2× RIFE v4.6 Vulkan motion interpolation (`30 → 60 fps`), and a reproducible Ground-Truth benchmark (`npm run benchmark` measuring SSIM, PSNR, VMAF, FPS drift, audio preservation, and zero temp leaks). When local neural binaries are absent, KAPTURA never simulates AI — it runs mathematical scaling or hands off the untouched master with a signed CLI command.
-
-[Launch Live Studio](https://nullalabs.github.io/KAPTURA-by-Ethernium/) ·
-[Source repository](https://github.com/NullaLabs/KAPTURA-by-Ethernium) ·
-[Empirical Benchmark Proof](https://github.com/NullaLabs/KAPTURA-by-Ethernium/blob/main/BENCHMARK_PROOF.md)
+[Launch public studio](https://nullalabs.github.io/KAPTURA-by-Ethernium/) ·
+[Public source repository](https://github.com/NullaLabs/KAPTURA-by-Ethernium)
 
 </td>
 </tr>
@@ -104,174 +192,89 @@ Unified local-first video studio combining two verified tiers with zero cloud up
 
 ---
 
-### 05 // SCRIBA (WRCP 1.2.1)
+### 05 // SCRIBA
 
 <table>
 <tr>
 <td width="58%" valign="middle">
 
-**Workpiece Release Contract Protocol and fail-closed qualification gate**
+**Structured release governance and evidence-aware qualification**
 
-Eliminates race conditions, duplicate submissions and unverified promotions
-through formal release contract gates (`GO`, `GO_DEGRADED`, `NO_GO`). Built on
-native Node.js 24 (`node:sqlite`, `node:http`, `node:crypto`) with zero
-third-party npm dependencies.
-
-- Deterministic SQLite idempotency (40 concurrent replays → 1 record; mutated payload → `409 Conflict`)
-- Chaos-injection harness (`crm-delay`, `api-500`, `api-latency`, `response-lost`)
-- Fail-closed qualification verifier with 89/89 deterministic test assertions
+Scriba represents work on disciplined release processes: clear criteria, traceable decisions and explicit outcomes. Its public description is intentionally focused on purpose rather than unpublished implementation details.
 
 </td>
 <td width="42%" valign="middle">
-  <img src="scriba-pipeline.svg?v=512" alt="SCRIBA WRCP 1.2.1 Silicon Pipeline" width="100%" />
+  <img src="scriba-pipeline.svg?v=512" alt="SCRIBA project visual" width="100%" />
 </td>
 </tr>
 </table>
 
 ---
 
-### Ethernium Orb // Windows endpoint research
+### ETHERNIUM ORB
 
 <table>
 <tr>
 <td width="58%" valign="middle">
 
-**Private Windows endpoint-security project within the Ethernium family**
+**Security-oriented research and product exploration**
 
-Orb packages a native Windows host/service and AMSI-related binaries alongside
-the PROTEKTA TypeScript defense engine. Android, Linux and robotics variants
-exist as separate private repositories under the unified `ISovereignProbe`
-contract. PROTEKTA is the shared defensive research layer; Orb is a
-product-facing family, not a synonym for the entire ecosystem.
-
-**Current maturity: private implementation under validation, not a certified
-EDR release.** Unit tests exist, but clean build, durable recovery and physical
-endpoint-protection gates have not all passed. Claims such as 0% idle CPU,
-hostile-attack resistance or deployment readiness are not made by this profile.
+Orb is part of the Ethernium family of security-minded initiatives. It represents ongoing research and development; it is not presented here as a certified endpoint-security product or a completed commercial release.
 
 </td>
 <td width="42%" valign="middle">
-  <img src="logo-orb-antivirus.png" alt="Ethernium Orb visual identity" width="100%" />
+  <img src="logo-orb-antivirus.png" alt="Ethernium Orb official project visual" width="100%" />
 </td>
 </tr>
 </table>
 
 ---
 
-### 01 // Chronolith
-
-<table>
-<tr>
-<td width="58%" valign="middle">
-
-**Continuity and integrity evidence for long-running human–AI projects**
-
-Canonical state, Merkle evidence, signatures and independently checkable
-provenance. Hashes establish byte integrity; they do not by themselves prove
-authorship, safety or semantic truth.
-
-- Deterministic evidence records and project baselines
-- Continuity artifacts for work that spans sessions
-- Python distributions with explicit edition boundaries
-
-<sub>[Proprietary Core Engine]</sub> ·
-
-</td>
-<td width="42%" valign="middle">
-  <img src="logo-chronolith.png" alt="Chronolith by Ethernium" width="100%" />
-</td>
-</tr>
-</table>
-
----
-
-### 02 // Seneschal
-
-<table>
-<tr>
-<td width="42%" valign="middle">
-  <img src="logo-seneschal.png" alt="Seneschal by Ethernium" width="100%" />
-</td>
-<td width="58%" valign="middle">
-
-**Consultative context-cost and security preflight for AI workflows**
-
-Bounded BM25 retrieval, secret and prompt-injection checks, signed grants and
-an audit ledger. Seneschal advises; the authorized runtime retains execution
-authority.
-
-- Local and deterministic context selection
-- Explicit findings instead of hidden mutation
-- Zero-runtime-dependency Python package
-
-</td>
-</tr>
-</table>
-
----
-
-### Sovereign Custody Pipeline & Holonic Architecture
-
-<table>
-<tr>
-<td align="center"><strong>FRUGAL</strong><br/><sub>local cognitive kernel (Zone 0)</sub></td>
-<td align="center"><strong>SENESCHAL</strong><br/><sub>consultative preflight (L2)</sub></td>
-<td align="center"><strong>CHRONOLITH</strong><br/><sub>Merkle &amp; OTS evidence</sub></td>
-</tr>
-<tr>
-<td align="center"><strong>SCRIBA</strong><br/><sub>WRCP 1.2.1 fail-closed gate</sub></td>
-<td align="center"><strong>EXEKUTION</strong><br/><sub>bounded execution broker</sub></td>
-<td align="center"><strong>NULLA-LABS</strong><br/><sub>47 rules &amp; O(1) ontology</sub></td>
-</tr>
-<tr>
-<td align="center"><strong>INVICTVS</strong><br/><sub>60 FPS visual control surface</sub></td>
-<td align="center"><strong>THESTRAL</strong><br/><sub>IDE / control plane</sub></td>
-<td align="center"><strong>LEGION</strong><br/><sub>deterministic multi-cohort swarm</sub></td>
-</tr>
-</table>
-
-Every governed workflow and scale-invariant cybernetic cell
-($\mathcal{F} = \langle \mathcal{S}, \mathcal{I}, \Theta, \mathcal{A}, \mathcal{L} \rangle$:
-*Sensorium → Integrator → Homeostatic Threshold → Actuator → Immutable Ledger*)
-enforces strict separation of authority across four operational stages:
-
-1. **Preflight (`SENESCHAL`):** Bounded BM25 context retrieval, token-budget guard and prompt/secret inspection without hidden state mutation.
-2. **Integrity (`CHRONOLITH`):** Canonical SHA-256 Merkle tree sealing, Ed25519 signatures and verifiable provenance baselines.
-3. **Qualification (`SCRIBA`):** Fail-closed evaluation of evidence bundles against explicit policy sets (`GO` / `GO_DEGRADED` / `NO_GO`), where `UNKNOWN` never grants an exemption.
-4. **Execution (`EXEKUTION`):** Allowlisted local/edge broker execution only after cryptographic and contractual qualification succeeds.
-
-These labels describe the intended separation of responsibilities. Components
-without a linked public repository and reproducible release remain private in
-Zone Beta or air-gapped in Zone Zero under Invariants 3 and 7. Internal
-screenshots, simulations and unit tests do not prove deployment in a physical or
-hostile environment.
-
-> **Evidence rule:** latency, bypass ratio, CPU/GPU use, frame rate, security
-> efficacy and external anchoring apply only to the exact artifact, hardware
-> and procedure recorded with the measurement.
-
----
-
-## Visual research
+## Visual research & interactive experiences
 
 <div align="center">
-  <a href="https://nullalabs.github.io/NullaLabs/demo/" target="_blank" title="Launch IUPAC 3D Molecular Platform">
-    <img src="particle-dna-console-v16-helix.gif?v=512" alt="Educational stylized DNA helix visualization" width="100%" />
+  <a href="https://nullalabs.github.io/NullaLabs/demo/" target="_blank" rel="noopener noreferrer" title="Explore the public 3D scientific visualization">
+    <img src="particle-dna-console-v16-helix.gif?v=512" alt="Educational DNA-inspired visualization" width="100%" />
   </a>
-  <p><sub>Educational repeating base-pair motif — not a genomic sequence. Click to launch interactive 3D platform.</sub></p>
+  <p><sub>Educational molecular visualization · A visual exploration, not a genomic sequence.</sub></p>
 </div>
 
 <div align="center">
-  <a href="https://nullalabs.github.io/NullaLabs/demo/" target="_blank" title="Launch IUPAC Periodic Table in 3D">
+  <a href="https://nullalabs.github.io/NullaLabs/demo/" target="_blank" rel="noopener noreferrer" title="Explore the public 3D periodic table">
     <img src="particle-periodic-table-au.gif?v=512" alt="Periodic-table visualization with gold highlighted" width="100%" />
   </a>
+  <p><sub><strong>Interactive 3D scientific visualization</strong><br/>
+  <a href="https://nullalabs.github.io/NullaLabs/demo/" target="_blank" rel="noopener noreferrer">Launch public 3D platform</a> ·
+  <a href="demo/">Local source directory</a></sub></p>
+</div>
+
+---
+
+## RYODAN // SPACE MAVE
+
+**Interactive audiovisual artwork** — a creative experience developed for the Ryodan art contest, combining digital art, sound and an interactive visual presentation.
+
+<div align="center">
+  <a href="https://nullalabs.github.io/RYODAN-ART-CONTEST/?autoplay=1" target="_blank" rel="noopener noreferrer" title="Explore RYODAN Space MAVE">
+    <img src="ryodan-space-mave-vector.svg?v=514" alt="RYODAN // SPACE MAVE artwork" width="100%" />
+  </a>
   <p><sub>
-      <strong>Educational 3D Molecular &amp; Nuclear Visualization Engine · Complete 118-Element IUPAC Periodic Table (60 FPS Local-First)</strong><br/>
-      <a href="https://nullalabs.github.io/NullaLabs/demo/" target="_blank">🚀 Launch Live 3D Platform (GitHub Pages)</a> ·
-      <a href="demo/">Local Source Directory</a> ·
-      <a href="demo/ARCHITECTURE.md">Architecture Contract</a>
-    </sub>
-  </p>
+    <a href="https://nullalabs.github.io/RYODAN-ART-CONTEST/?autoplay=1">Open interactive experience</a> ·
+    <a href="https://github.com/NullaLabs/RYODAN-ART-CONTEST">Public source repository</a> ·
+    <a href="https://x.com/Ryodan_mave?s=20">@Ryodan on X</a>
+  </sub></p>
+</div>
+
+---
+
+## KPRVERSE // LEGACY OF REBIRTH
+
+A creative universe of characters, visual storytelling and interactive experiences developed within Ethernium.
+
+<div align="center">
+  <a href="https://ethernium.io/Experiences/Steveblackbeard/KPR/" target="_blank" rel="noopener noreferrer">
+    <strong>Explore the public KPR experience</strong>
+  </a>
 </div>
 
 ---
@@ -280,12 +283,12 @@ hostile environment.
 
 | Principle | Operational consequence |
 | :--- | :--- |
-| **Frugal routing** | Deterministic and symbolic paths precede neural/cloud escalation |
-| **Controlled authority** | A UI, model or advisory component has no hidden mutation power |
-| **Promotion gates** | External input moves through source → mapped → adapter → tested → promoted |
-| **Release hygiene** | Source, release, evidence and cold archive remain distinct |
-| **Honest limits** | Missing physical or external proof is recorded, never simulated as success |
-| **Rollback** | Meaningful changes remain reviewable, reconstructable and reversible |
+| **Frugal routing** | Prefer clear, efficient approaches before unnecessary complexity or external dependencies. |
+| **Controlled authority** | Tools and advisory systems should have explicit boundaries and permissions. |
+| **Promotion gates** | Progress from idea to public release through reviewable stages. |
+| **Release hygiene** | Keep source, releases, evidence and archives distinguishable. |
+| **Honest limits** | Do not present prototypes, simulations or unverified claims as completed capabilities. |
+| **Rollback** | Keep meaningful changes reviewable, recoverable and reversible. |
 
 ## Working stack
 
@@ -309,37 +312,21 @@ hostile environment.
 
 ---
 
-## Visuals & Interactive WebGL Developments
+## Direction
 
-### RYODAN // SPACE MAVE — 4K Sovereign Audio-Reactive Studio ([@Ryodan](https://x.com/Ryodan_mave?s=20) Art Contest Project)
+Build useful local-first systems and meaningful digital experiences. Keep the work understandable, the claims grounded, the boundaries deliberate and the identity of each project intact.
 
 <div align="center">
-  <a href="https://nullalabs.github.io/RYODAN-ART-CONTEST/?autoplay=1" title="Click Play to Launch 4K Studio with Audio">
-    <img src="ryodan-space-mave-vector.svg?v=514" alt="RYODAN // SPACE MAVE — 4K Sovereign Audio-Reactive WebGL Studio" width="100%" />
-  </a>
-  <p>
-    <sub>
-      <strong>Official Art Contest Project for <a href="https://x.com/Ryodan_mave?s=20">@Ryodan (@Ryodan_mave)</a> · 25-Layer Real-Time WebGL &amp; Custom GLSL Shader Engine (60 FPS Local-First)</strong><br/>
-      <a href="https://nullalabs.github.io/RYODAN-ART-CONTEST/?autoplay=1">▶️ Play Live 4K Web Experience (with Audio)</a> ·
-      <a href="https://github.com/NullaLabs/RYODAN-ART-CONTEST">Source Repository</a> ·
-      <a href="https://x.com/Ryodan_mave?s=20">@Ryodan on X</a>
-    </sub>
-  </p>
+  <img src="Nemeth-mark.png" alt="Nemeth Corp. official visual identity" width="110" />
+  <br/><br/>
+  <h2>NEMETH CORP.</h2>
+  <strong>Founded and led by Steve Blackbeard · Founder &amp; CEO</strong>
+  <br/>
+  <sub><a href="https://x.com/SteveBlackbeard">@SteveBlackbeard</a> · <a href="https://ethernium.io">ETHERNIUM.IO</a></sub>
+  <br/><br/>
+  <sub>NEMETH CORP. // NULLALABS // ETHERNIUM</sub>
 </div>
 
 ---
 
-## Direction
-
-Build useful local-first systems whose components remain understandable on
-their own, whose integrations are contractual, and whose claims can be tested
-without trusting the presentation.
-
-<div align="center">
-  <img src="Nemeth-mark.png" alt="Nemeth Corp visual identity" width="110" />
-  <br/><br/>
-  <h3>NEMETH CORP.</h3>
-  <sub><strong>NEMETH CORP. // NULLALABS</strong> · Public profile contract reviewed 2026-11-19</sub>
-</div>
-
-
+<sub>This profile presents selected public work only. Project availability and maturity vary; inclusion does not imply that every initiative is a released product or that private development information is being disclosed.</sub>
