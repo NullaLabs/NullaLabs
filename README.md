@@ -85,6 +85,18 @@ The ecosystem has three complementary layers:
   <p><sub>Public brand map · A guide to identities and purpose, not an internal architecture diagram.</sub></p>
 </div>
 
+<div align="center">
+
+  <a href="assets/profile-v2/ethernium-black-obsidian-laboratory.svg" target="_blank" rel="noopener noreferrer" title="Open the animated Black Obsidian Laboratory">
+    <img src="assets/profile-v2/ethernium-black-obsidian-laboratory.svg?v=1" alt="Animated isometric Black Obsidian Laboratory — Nemeth Corp., NullaLabs and Ethernium ecosystem" width="100%" />
+  </a>
+  <p><sub><strong>THE BLACK OBSIDIAN LAB</strong> · Animated isometric ecosystem campus · Six connected areas · Moving researchers, holographic workstations, illuminated routes and sculpted obsidian architecture.</sub></p>
+  <p><a href="assets/profile-v2/ethernium-black-obsidian-laboratory.svg">Open the standalone SVG artwork</a></p>
+
+</div>
+
+---
+
 ## What is Ethernium?
 
 **ETHERNIUM is an evolving technology and creative ecosystem built to bring useful digital products and meaningful experiences together under one connected universe.**
