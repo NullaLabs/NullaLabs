@@ -75,7 +75,7 @@ The ecosystem has three complementary layers:
 </table>
 
 - **Nemeth Corp.** — the parent organization and umbrella brand connecting the work, its identities and its long-term direction.
-- **NullaLabs** — the research and engineering environment where ideas are explored, software is built and systems are developed.
+- **NullaLabs** — the research and engineering environment where ideas are explored, software is built and systems are developed, guided by a canonical set of 50 Golden Rules.
 - **Ethernium** — the technology and creative ecosystem connecting digital products, software, intelligent tools, art, interactive media, Web3, lore and research.
 
 **The distinction matters:** Ethernium is larger than ethernium.io. The website is its public-facing platform and meeting point; the ecosystem also includes projects, products and experiences that can evolve independently while sharing a common identity.
