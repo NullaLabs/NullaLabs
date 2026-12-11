@@ -221,7 +221,7 @@ authority.
 <tr>
 <td align="center"><strong>SCRIBA</strong><br/><sub>WRCP 1.2.1 fail-closed gate</sub></td>
 <td align="center"><strong>EXEKUTION</strong><br/><sub>bounded execution broker</sub></td>
-<td align="center"><strong>NULLA-LABS</strong><br/><sub>47 rules &amp; O(1) ontology</sub></td>
+<td align="center"><strong>NULLA-LABS</strong><br/><sub>50 Golden Rules &amp; O(1) ontology</sub></td>
 </tr>
 <tr>
 <td align="center"><strong>INVICTVS</strong><br/><sub>60 FPS visual control surface</sub></td>
