@@ -181,7 +181,7 @@ try {
         Write-Host ("Running git fsck for " + $Repository.FullName) -ForegroundColor Cyan
         $null = Invoke-CheckedGit -GitDirectory $MirrorPath -Arguments @("fsck", "--full", "--no-reflogs")
 
-        $TreeLines = & git "--git-dir=$MirrorPath" ls-tree -r --full-tree "refs/heads/main" 2>&1
+        $TreeLines = & git -c core.quotepath=false "--git-dir=$MirrorPath" ls-tree -r --full-tree "refs/heads/main" 2>&1
         if ($LASTEXITCODE -ne 0) {
             throw "Could not read main tree in $ZipName"
         }
@@ -228,7 +228,14 @@ try {
         }
 
         if ($Missing.Count -gt 0 -or $Extra.Count -gt 0) {
-            throw "Source path mismatch in $ZipName"
+            $Details = @()
+            if ($Missing.Count -gt 0) {
+                $Details += ("Missing paths (" + $Missing.Count + "): " + (($Missing | Select-Object -First 10) -join " | "))
+            }
+            if ($Extra.Count -gt 0) {
+                $Details += ("Extra paths (" + $Extra.Count + "): " + (($Extra | Select-Object -First 10) -join " | "))
+            }
+            throw ("Source path mismatch in " + $ZipName + ". " + ($Details -join ". "))
         }
 
         $VerifiedFiles = 0
