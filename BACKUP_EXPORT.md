@@ -67,13 +67,13 @@ Download the verifier from the immutable commit that contains it:
 ```powershell
 $root = "$HOME\NULLA_PUBLIC_BACKUPS"
 Invoke-WebRequest `
-  "https://raw.githubusercontent.com/NullaLabs/NullaLabs/7851661e54f2fd307333d0db7fd61d57b23ef131/BACKUP_VERIFY.ps1" `
+  "https://raw.githubusercontent.com/NullaLabs/NullaLabs/96c7d12f58b699721340555ede675bec17a5bcd3/BACKUP_VERIFY.ps1" `
   -OutFile "$root\BACKUP_VERIFY.ps1"
 
-& "$root\BACKUP_VERIFY.ps1" -BackupRoot "$root\ZIP"
+& "$root\BACKUP_VERIFY.ps1" -BackupRoot "$root\ZIP" -RunStamp "20270101T133132Z"
 ```
 
-The verifier is pinned to this exact export run and its recorded ZIP hashes; it is not a generic verifier for later backup runs unless the expected commit IDs and hashes are updated. It reads the ZIPs and sidecars without changing them. It creates a unique temporary extraction workspace and removes only that workspace after the check.
+The verifier accepts a run stamp through `-RunStamp`. Its default remains `20270101T133132Z` for the original package set. For a later export, pass the timestamp printed in the ZIP filenames, for example `-RunStamp "20270101T173000Z"`. It validates each ZIP against its SHA-256 sidecar, then checks the embedded manifest against the mirror refs, verifies the recovery ref against the recorded recovery SHA, runs `git fsck --full --no-reflogs`, and compares every extracted snapshot file against its Git blob. The main commit SHA is read from the package manifest and cross-checked against the mirror, so the verifier does not need hard-coded ZIP hashes or main commit IDs for each new run. It continues through all four repositories after an individual failure and reports PASS/FAIL per repository; the process exits with an error if any package fails. It reads ZIPs and sidecars without changing them and removes only its unique temporary extraction workspace.
 Before running the verifier, Windows PowerShell 5.1 can parse-check the downloaded file without executing it:
 
 ```powershell
