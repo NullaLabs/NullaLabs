@@ -68,13 +68,13 @@ It does not push, contact GitHub, run workflows, alter the ZIPs or sidecars, or 
 Run it against the verified 17:22 UTC set:
 
 ```powershell
-$root = "$HOME\\NULLA_PUBLIC_BACKUPS"
+$root = "$HOME\NULLA_PUBLIC_BACKUPS"
 Invoke-WebRequest `
   "https://raw.githubusercontent.com/NullaLabs/NullaLabs/276d29c61f9f8770b2e175aeebfe510ea2ff717c/BACKUP_RESTORE_VERIFY.ps1" `
-  -OutFile "$root\\BACKUP_RESTORE_VERIFY_20270101.ps1"
+  -OutFile "$root\BACKUP_RESTORE_VERIFY_20270101.ps1"
 
-& "$root\\BACKUP_RESTORE_VERIFY_20270101.ps1" `
-  -BackupRoot "$root\\ZIP" `
+& "$root\BACKUP_RESTORE_VERIFY_20270101.ps1" `
+  -BackupRoot "$root\ZIP" `
   -RunStamp "20270101T172200Z"
 ```
 
@@ -127,13 +127,13 @@ The RYODAN path comparison initially failed because Git's UTF-8 path output was 
 Re-run this exact package set with the immutable verifier version:
 
 ```powershell
-$root = "$HOME\\NULLA_PUBLIC_BACKUPS"
+$root = "$HOME\NULLA_PUBLIC_BACKUPS"
 Invoke-WebRequest `
   "https://raw.githubusercontent.com/NullaLabs/NullaLabs/3d7750b44760be8fa130da2daed725b1dbd30b80/BACKUP_VERIFY.ps1" `
-  -OutFile "$root\\BACKUP_VERIFY_20270101_UTF8_FIX.ps1"
+  -OutFile "$root\BACKUP_VERIFY_20270101_UTF8_FIX.ps1"
 
-& "$root\\BACKUP_VERIFY_20270101_UTF8_FIX.ps1" `
-  -BackupRoot "$root\\ZIP" `
+& "$root\BACKUP_VERIFY_20270101_UTF8_FIX.ps1" `
+  -BackupRoot "$root\ZIP" `
   -RunStamp "20270101T172200Z"
 ```
 
