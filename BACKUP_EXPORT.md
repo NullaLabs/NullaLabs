@@ -70,7 +70,7 @@ Run it against the verified 17:22 UTC set:
 ```powershell
 $root = "$HOME\NULLA_PUBLIC_BACKUPS"
 Invoke-WebRequest `
-  "https://raw.githubusercontent.com/NullaLabs/NullaLabs/276d29c61f9f8770b2e175aeebfe510ea2ff717c/BACKUP_RESTORE_VERIFY.ps1" `
+  "https://raw.githubusercontent.com/NullaLabs/NullaLabs/1cfb4c4a529e9f4e4176e9bb4b134d3e4ac3c6a4/BACKUP_RESTORE_VERIFY.ps1" `
   -OutFile "$root\BACKUP_RESTORE_VERIFY_20270101.ps1"
 
 & "$root\BACKUP_RESTORE_VERIFY_20270101.ps1" `
