@@ -63,3 +63,11 @@ Append-only record for the public NullaLabs profile repository. New observations
 - Replaced the verifier file in full with a clean Windows PowerShell 5.1-compatible implementation and checked the published file has 146 lines, one sidecar parser, one Git tree parser, and one final verification marker.
 - Final verifier source commit: `e3606a3882039a705700d58d69cbda14ce8bb120`. `BACKUP_EXPORT.md` now points to this immutable commit.
 - The final verifier has not yet been executed on the user's workstation; all four ZIPs remain generated but independently unvalidated until it passes.
+
+## 2027-01-01 — Verifier replaced after Windows PowerShell parse failure
+
+- The user downloaded the prior verifier, but Windows PowerShell 5.1 rejected it during parsing before any verification work began. The ZIP files and sidecars were not opened or modified by that failed invocation.
+- Replaced `BACKUP_VERIFY.ps1` with a fully ASCII implementation designed for Windows PowerShell 5.1. The replacement includes the four correct captured main SHAs, recovery anchors, and expected ZIP hashes.
+- Final verifier commit: `7851661e54f2fd307333d0db7fd61d57b23ef131`; file blob: `5dbf021faa5c1c3a78693884f107ac43eddcb329`.
+- Updated `BACKUP_EXPORT.md` to use the immutable URL and added a PowerShell parser preflight so syntax errors are detected before execution.
+- The replacement verifier has not yet been executed on the workstation. Independent ZIP validation remains pending.
