@@ -43,6 +43,9 @@ if (-not (Test-Path -LiteralPath $BackupRoot -PathType Container)) {
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
+$OriginalConsoleOutputEncoding = [Console]::OutputEncoding
+[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+
 function Invoke-CheckedGit {
     param(
         [string]$GitDirectory,
@@ -271,6 +274,7 @@ try {
     Write-Host "ZIP files and sidecars were not modified."
 }
 finally {
+    [Console]::OutputEncoding = $OriginalConsoleOutputEncoding
     if (Test-Path -LiteralPath $VerifyRoot) {
         Remove-Item -LiteralPath $VerifyRoot -Recurse -Force
     }
