@@ -179,7 +179,7 @@ try {
                 throw "Unexpected git ls-tree output in $ZipName"
             }
 
-            $Metadata = $Line.Substring(0, $TabIndex).Split(" ")
+            $Metadata = $Line.Substring(0, $TabIndex).Split([char]32)
             $RelativePath = $Line.Substring($TabIndex + 1)
             if ($Metadata.Count -lt 3 -or $Metadata[1] -ne "blob") {
                 throw "Unexpected non-blob tree entry in $ZipName : $Line"
