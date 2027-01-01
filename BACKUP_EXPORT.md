@@ -57,10 +57,19 @@ Download the verifier from the immutable commit that contains it:
 ```powershell
 $root = "$HOME\NULLA_PUBLIC_BACKUPS"
 Invoke-WebRequest `
-  "https://raw.githubusercontent.com/NullaLabs/NullaLabs/e3606a3882039a705700d58d69cbda14ce8bb120/BACKUP_VERIFY.ps1" `
+  "https://raw.githubusercontent.com/NullaLabs/NullaLabs/7851661e54f2fd307333d0db7fd61d57b23ef131/BACKUP_VERIFY.ps1" `
   -OutFile "$root\BACKUP_VERIFY.ps1"
 
 & "$root\BACKUP_VERIFY.ps1" -BackupRoot "$root\ZIP"
 ```
 
 The verifier is pinned to this exact export run and its recorded ZIP hashes; it is not a generic verifier for later backup runs unless the expected commit IDs and hashes are updated. It reads the ZIPs and sidecars without changing them. It creates a unique temporary extraction workspace and removes only that workspace after the check.
+Before running the verifier, Windows PowerShell 5.1 can parse-check the downloaded file without executing it:
+
+```powershell
+$tokens = $null
+$parseErrors = $null
+[System.Management.Automation.Language.Parser]::ParseFile("$root\BACKUP_VERIFY.ps1", [ref]$tokens, [ref]$parseErrors) | Out-Null
+if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; throw "PowerShell parse check failed." }
+Write-Host "PowerShell parse check passed." -ForegroundColor Green
+```
