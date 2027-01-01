@@ -55,7 +55,7 @@ The recovery branch can be checked out from that mirror after cloning.
 
 The script only clones public repositories and packages local files. It does not push, change GitHub refs, run workflows, start runners, publish releases or deploy Pages. It does not overwrite previous backups.
 
-**ZIP status:** the current chat session has not produced the full repository ZIPs. The committed script is the reproducible local route to create them; do not treat GitHub recovery branches as ZIP files.
+**ZIP location:** generated ZIPs and their `.sha256` sidecars are local artifacts in the output directory selected by the operator. They are not stored in this GitHub repository. GitHub recovery branches are not substitutes for ZIP packages.
 
 
 ## Independent verification of the 2027-01-01 13:31:32 UTC export
@@ -83,3 +83,31 @@ $parseErrors = $null
 if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; throw "PowerShell parse check failed." }
 Write-Host "PowerShell parse check passed." -ForegroundColor Green
 ```
+
+## Independent verification of the 2027-01-01 17:22:00 UTC export
+
+The four packages stamped `20270101T172200Z` passed the independent verifier on 2027-01-01. The run verified all 602 source files and completed `git fsck --full --no-reflogs` for each embedded bare mirror.
+
+| Repository | Captured main commit | Verified source files | ZIP SHA-256 |
+|---|---|---:|---|
+| `NullaLabs/KAPTURA-by-Ethernium` | `c592aed19d1987f9031fc219005fd7b51301b0d0` | 78 | `085179377a49fb04149f9dbc83ed7e8479526c62c16c21205e59410e115373e2` |
+| `NullaLabs/FONTS-FORGE-by-Ethernium` | `02ff87263d6cd155f3b15b48dec246ae3d3954a9` | 163 | `9027c2f361e0d3daca4d56221e5db7bd4e77568a1029d474b4988b866dbed22c` |
+| `NullaLabs/NullaLabs` | `9a3c07180c94d421e9dcfa8a3fc5234861f22018` | 165 | `aa783f8ef8edf870c195cd2ad506def4cf839c39593f6e4e4008d6c3abce1c41` |
+| `NullaLabs/RYODAN-ART-CONTEST` | `6ff2a09915e73b127c4d524b8b7765bb26747ee7` | 196 | `50adc30d9ff1f429906207a33172878af7a186dca82006fe95e7534f044c9239` |
+
+The RYODAN path comparison initially failed because Git's UTF-8 path output was decoded incorrectly by Windows PowerShell 5.1. The verifier now disables Git path quoting, sets console output encoding to UTF-8 while collecting Git output, and restores the original encoding in its `finally` block. The corrected run reported PASS for all four repositories. The verifier checked each ZIP against its SHA-256 sidecar, validated the embedded manifest and refs, ran Git object integrity checks, and compared the extracted source snapshot against the captured Git tree.
+
+Re-run this exact package set with the immutable verifier version:
+
+```powershell
+$root = "$HOME\\NULLA_PUBLIC_BACKUPS"
+Invoke-WebRequest `
+  "https://raw.githubusercontent.com/NullaLabs/NullaLabs/3d7750b44760be8fa130da2daed725b1dbd30b80/BACKUP_VERIFY.ps1" `
+  -OutFile "$root\\BACKUP_VERIFY_20270101_UTF8_FIX.ps1"
+
+& "$root\\BACKUP_VERIFY_20270101_UTF8_FIX.ps1" `
+  -BackupRoot "$root\\ZIP" `
+  -RunStamp "20270101T172200Z"
+```
+
+The recorded SHA-256 values identify the ZIP files produced in this run. Keep the ZIPs and sidecars together; do not overwrite them when producing later backup runs.
