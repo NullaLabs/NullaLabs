@@ -46,3 +46,21 @@ The recovery branch can be checked out from that mirror after cloning.
 The script only clones public repositories and packages local files. It does not push, change GitHub refs, run workflows, start runners, publish releases or deploy Pages. It does not overwrite previous backups.
 
 **ZIP status:** the current chat session has not produced the full repository ZIPs. The committed script is the reproducible local route to create them; do not treat GitHub recovery branches as ZIP files.
+
+
+## Independent verification of the 2027-01-01 13:31:32 UTC export
+
+`BACKUP_VERIFY.ps1` verifies the four packages created in the `20270101T133132Z` run. It checks each ZIP against both its `.sha256` sidecar and the recorded expected SHA-256, opens and extracts the ZIP into a unique temporary directory, validates the package manifest and required entries, checks `main` and the recovery ref, runs `git fsck --full`, and compares every extracted source-snapshot file's Git blob hash with the captured `main` tree.
+
+Download the verifier from the immutable commit that contains it:
+
+```powershell
+$root = "$HOME\NULLA_PUBLIC_BACKUPS"
+Invoke-WebRequest `
+  "https://raw.githubusercontent.com/NullaLabs/NullaLabs/6ecd0faec2a4cbddb0130bbe55c3b00744a4a873/BACKUP_VERIFY.ps1" `
+  -OutFile "$root\BACKUP_VERIFY.ps1"
+
+& "$root\BACKUP_VERIFY.ps1" -BackupRoot "$root\ZIP"
+```
+
+The verifier is pinned to this exact export run and its recorded ZIP hashes; it is not a generic verifier for later backup runs unless the expected commit IDs and hashes are updated. It reads the ZIPs and sidecars without changing them. It creates a unique temporary extraction workspace and removes only that workspace after the check.
