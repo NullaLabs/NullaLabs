@@ -32,10 +32,15 @@ $OriginalConsoleOutputEncoding = [Console]::OutputEncoding
 function Invoke-CheckedGit {
     param(
         [string]$GitDirectory,
-        [string[]]$Arguments
+        [string[]]$Arguments,
+        [string]$WorkingTree
     )
 
-    $Output = & git "--git-dir=$GitDirectory" @Arguments 2>&1
+    $GitPrefix = @("--git-dir=$GitDirectory")
+    if (-not [string]::IsNullOrWhiteSpace($WorkingTree)) {
+        $GitPrefix += "--work-tree=$WorkingTree"
+    }
+    $Output = & git @GitPrefix @Arguments 2>&1
     if ($LASTEXITCODE -ne 0) {
         throw ("Git command failed: " + ($Arguments -join " ") + [Environment]::NewLine + ($Output | Out-String))
     }
@@ -45,12 +50,13 @@ function Invoke-CheckedGit {
 function Get-ReferenceMap {
     param(
         [string]$GitDirectory,
-        [string[]]$Prefixes
+        [string[]]$Prefixes,
+        [string]$WorkingTree
     )
 
     $Format = "%(refname) %(objectname)"
     $Arguments = @("for-each-ref", "--format=$Format") + $Prefixes
-    $Output = Invoke-CheckedGit -GitDirectory $GitDirectory -Arguments $Arguments
+    $Output = Invoke-CheckedGit -GitDirectory $GitDirectory -Arguments $Arguments -WorkingTree $WorkingTree
     $Map = New-Object 'System.Collections.Generic.Dictionary[string,string]' ([StringComparer]::Ordinal)
 
     if ([string]::IsNullOrWhiteSpace($Output)) {
@@ -145,7 +151,8 @@ try {
                 throw ("Local restore clone failed: " + ($CloneOutput | Out-String))
             }
 
-            $CloneRefs = Get-ReferenceMap -GitDirectory $RestorePath -Prefixes @("refs/remotes/origin", "refs/tags")
+            $RestoreGitDirectory = Join-Path $RestorePath ".git"
+            $CloneRefs = Get-ReferenceMap -GitDirectory $RestoreGitDirectory -WorkingTree $RestorePath -Prefixes @("refs/remotes/origin", "refs/tags")
             foreach ($Reference in $MirrorRefs.Keys) {
                 if ($Reference.StartsWith("refs/heads/")) {
                     $RestoredReference = "refs/remotes/origin/" + $Reference.Substring("refs/heads/".Length)
@@ -171,18 +178,18 @@ try {
                 throw ("Main checkout failed: " + ($CheckoutOutput | Out-String))
             }
 
-            $RestoredHead = Invoke-CheckedGit -GitDirectory $RestorePath -Arguments @("rev-parse", "HEAD")
+            $RestoredHead = Invoke-CheckedGit -GitDirectory $RestoreGitDirectory -WorkingTree $RestorePath -Arguments @("rev-parse", "HEAD")
             if ($RestoredHead -ne $Manifest.main_commit_sha) {
                 throw "Restored HEAD does not match captured main commit: $ZipName"
             }
 
-            $RestoredRecovery = Invoke-CheckedGit -GitDirectory $RestorePath -Arguments @("rev-parse", "refs/remotes/origin/$RecoveryBranch")
+            $RestoredRecovery = Invoke-CheckedGit -GitDirectory $RestoreGitDirectory -WorkingTree $RestorePath -Arguments @("rev-parse", "refs/remotes/origin/$RecoveryBranch")
             if ($RestoredRecovery -ne $Repository.RecoverySha) {
                 throw "Restored recovery branch SHA mismatch: $ZipName"
             }
 
-            $null = Invoke-CheckedGit -GitDirectory $RestorePath -Arguments @("fsck", "--full", "--no-reflogs")
-            $Status = Invoke-CheckedGit -GitDirectory $RestorePath -Arguments @("status", "--porcelain")
+            $null = Invoke-CheckedGit -GitDirectory $RestoreGitDirectory -WorkingTree $RestorePath -Arguments @("fsck", "--full", "--no-reflogs")
+            $Status = Invoke-CheckedGit -GitDirectory $RestoreGitDirectory -WorkingTree $RestorePath -Arguments @("status", "--porcelain")
             if (-not [string]::IsNullOrWhiteSpace($Status)) {
                 throw "Restored working tree is not clean: $ZipName"
             }
