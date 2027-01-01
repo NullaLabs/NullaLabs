@@ -36,11 +36,12 @@ function Invoke-CheckedGit {
         [string]$WorkingTree
     )
 
-    $GitPrefix = @("--git-dir=$GitDirectory")
+    $GitCommandArguments = @("--git-dir=$GitDirectory")
     if (-not [string]::IsNullOrWhiteSpace($WorkingTree)) {
-        $GitPrefix += "--work-tree=$WorkingTree"
+        $GitCommandArguments += "--work-tree=$WorkingTree"
     }
-    $Output = & git @GitPrefix @Arguments 2>&1
+    $GitCommandArguments += $Arguments
+    $Output = & git @GitCommandArguments 2>&1
     if ($LASTEXITCODE -ne 0) {
         throw ("Git command failed: " + ($Arguments -join " ") + [Environment]::NewLine + ($Output | Out-String))
     }
@@ -104,6 +105,19 @@ try {
             $ActualZipHash = (Get-FileHash -LiteralPath $ZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
             if ($ActualZipHash -ne $SidecarMatch.Groups["hash"].Value.ToLowerInvariant()) {
                 throw "ZIP SHA256 does not match its sidecar: $ZipName"
+            }
+
+            $Archive = [System.IO.Compression.ZipFile]::OpenRead($ZipPath)
+            try {
+                foreach ($Entry in $Archive.Entries) {
+                    $EntryName = $Entry.FullName.Replace('\', '/')
+                    if ($EntryName.StartsWith('/') -or $EntryName -match '^[A-Za-z]:' -or (($EntryName -split '/') -contains '..')) {
+                        throw ("Unsafe ZIP entry: " + $EntryName)
+                    }
+                }
+            }
+            finally {
+                $Archive.Dispose()
             }
 
             $ExtractPath = Join-Path $TempRoot ($Repository.Name + "-package")
