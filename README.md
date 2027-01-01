@@ -1,6 +1,12 @@
 <!-- NULLALABS PUBLIC PROFILE -->
 
+# NullaLabs — Research, Engineering & Scientific Demonstrations
+
+> **An independent R&D and engineering laboratory focused on understandable systems, bounded automation and reproducible evidence.**
+
 > **Explore NullaLabs:** [Live scientific demo](https://nullalabs.github.io/NullaLabs/demo/) · [Run the demo locally](demo/GETTING_STARTED.md) · [Runtime architecture](demo/ARCHITECTURE.md) · [Scientific method](demo/SCIENTIFIC_METHOD.md) · [Public systems](#public-systems)
+
+**Contents:** [Public experiences](#try-the-public-experiences) · [Organization](#nemeth-corp--nullalabs--ethernium) · [Public systems](#public-systems) · [Engineering doctrine](#engineering-doctrine) · [Visual research](#visual-research)
 <div align="center">
 
   <img src="header-ethernium-v10.svg?v=512" alt="Ethernium / NullaLabs" width="92%" />
@@ -27,29 +33,6 @@
 ---
 KNOWLEDGE IS NOT INDIVIDUAL BUT OF THE EXPANSION ITSELF // 
 A NEW ERA IS ARRIVING
-
-## Nemeth Corp. :: NullaLabs :: Ethernium
-
-- **Nemeth Corp.** is the overarching parent holding and sovereign brand architecture encompassing the entire organization, IP, and long-term direction.
-- **NullaLabs** is the independent R&D, engineering, and governance laboratory building deterministic systems, bounded automation, and reproducible evidence gates.
-- **Ethernium** is the public-facing transmedia technology platform and creative universe uniting **Art, Web3, Lore, Technology, AI, and Local-First Tools** (`KAPTURA`, `Fonts Forge`, `Ryodan`, `KPRverse`) while keeping technical claims proportional to reproducible proof.
-
-The profile deliberately separates three things:
-
-| Surface | Meaning | Evidence boundary |
-| :--- | :--- | :--- |
-| **Public software** | Repositories and packages that can be inspected now | Source, tests and releases are linked below |
-| **Private engineering** | Active ecosystem components under controlled development | A name or diagram is not a public release |
-| **Visual research** | Interface language, shaders and interaction studies | Visual artifacts are not physical or scientific proof |
-
-<div align="center">
-  <a href="https://nullalabs.github.io/NullaLabs/demo/" target="_blank" title="Explore Interactive 3D Platform">
-    <img src="particle-public-projects.gif?v=512" alt="Visual index of NullaLabs public projects" width="100%" />
-  </a>
-  <p><sub>Engineering surface — independently inspectable systems, packages and tools. Click to explore interactive 3D platform.</sub></p>
-</div>
-
----
 
 ## Try the public experiences
 
@@ -84,6 +67,31 @@ Explore interactive molecular, nuclear and periodic-table visualizations in the 
 </td>
 </tr>
 </table>
+
+---
+
+---
+
+## Nemeth Corp. :: NullaLabs :: Ethernium
+
+- **Nemeth Corp.** is the overarching parent holding and sovereign brand architecture encompassing the entire organization, IP, and long-term direction.
+- **NullaLabs** is the independent R&D, engineering, and governance laboratory building deterministic systems, bounded automation, and reproducible evidence gates.
+- **Ethernium** is the public-facing transmedia technology platform and creative universe uniting **Art, Web3, Lore, Technology, AI, and Local-First Tools** (`KAPTURA`, `Fonts Forge`, `Ryodan`, `KPRverse`) while keeping technical claims proportional to reproducible proof.
+
+The profile deliberately separates three things:
+
+| Surface | Meaning | Evidence boundary |
+| :--- | :--- | :--- |
+| **Public software** | Repositories and packages that can be inspected now | Source, tests and releases are linked below |
+| **Private engineering** | Active ecosystem components under controlled development | A name or diagram is not a public release |
+| **Visual research** | Interface language, shaders and interaction studies | Visual artifacts are not physical or scientific proof |
+
+<div align="center">
+  <a href="https://nullalabs.github.io/NullaLabs/demo/" target="_blank" title="Explore Interactive 3D Platform">
+    <img src="particle-public-projects.gif?v=512" alt="Visual index of NullaLabs public projects" width="100%" />
+  </a>
+  <p><sub>Engineering surface — independently inspectable systems, packages and tools. Click to explore interactive 3D platform.</sub></p>
+</div>
 
 ---
 
@@ -125,7 +133,7 @@ source-available under its own license; it is not MIT.
 </td>
 <td width="58%" valign="middle">
 
-**KAPTURA by Synkron — Local-first capture studio, real browser transcoding & forensic optical inspection**
+**KAPTURA by Ethernium — Local-first capture studio, real browser transcoding & forensic optical inspection**
 
 Unified local-first video studio combining two verified tiers with zero cloud uploads:
 
