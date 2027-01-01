@@ -51,6 +51,42 @@ The profile deliberately separates three things:
 
 ---
 
+## Try the public experiences
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**KAPTURA**
+
+Capture, convert and inspect media in a local-first browser studio.
+
+[Open live studio](https://nullalabs.github.io/KAPTURA-by-Ethernium/) · [Source and guides](https://github.com/NullaLabs/KAPTURA-by-Ethernium#readme)
+
+</td>
+<td width="33%" valign="top">
+
+**FONTS FORGE**
+
+Build desktop and web fonts from raster specimen sheets with a local Python compiler and visual studio.
+
+[Source and setup guide](https://github.com/NullaLabs/FONTS-FORGE-by-Ethernium#readme)
+
+</td>
+<td width="33%" valign="top">
+
+**NULLA-LABS SCIENTIFIC DEMO**
+
+Explore interactive molecular, nuclear and periodic-table visualizations in the browser.
+
+[Launch live demo](https://nullalabs.github.io/NullaLabs/demo/) · [Run locally](demo/GETTING_STARTED.md)
+
+</td>
+</tr>
+</table>
+
+---
+
 ## Public systems
 
 ### 03 // Fonts Forge
