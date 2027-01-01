@@ -69,12 +69,15 @@ $VerifyRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("nullalabs-backup-ver
 New-Item -ItemType Directory -Path $VerifyRoot | Out-Null
 
 try {
+    $Results = @()
     foreach ($Repository in $Repositories) {
         $ZipName = $Repository.Name + "_PUBLIC_FULL_BACKUP_" + $RunStamp + ".zip"
         $ZipPath = Join-Path $BackupRoot $ZipName
         $SidecarPath = $ZipPath + ".sha256"
 
         Write-Host ("Checking " + $Repository.FullName) -ForegroundColor Cyan
+
+        try {
 
         if (-not (Test-Path -LiteralPath $ZipPath -PathType Leaf)) {
             throw "ZIP is missing: $ZipPath"
@@ -246,6 +249,20 @@ try {
         }
 
         Write-Host ("PASS: " + $ZipName + " - " + $VerifiedFiles + " source files verified.") -ForegroundColor Green
+        $Results += [pscustomobject]@{ Repository = $Repository.FullName; Status = "PASS"; VerifiedFiles = $VerifiedFiles; Error = "" }
+        }
+        catch {
+            $FailureMessage = $_.Exception.Message
+            Write-Host ("FAIL: " + $Repository.FullName + " - " + $FailureMessage) -ForegroundColor Red
+            $Results += [pscustomobject]@{ Repository = $Repository.FullName; Status = "FAIL"; VerifiedFiles = 0; Error = $FailureMessage }
+        }
+    }
+
+    Write-Host "`n=== VERIFICATION SUMMARY ===" -ForegroundColor Cyan
+    $Results | Format-Table -AutoSize
+    $FailedResults = @($Results | Where-Object { $_.Status -eq "FAIL" })
+    if ($FailedResults.Count -gt 0) {
+        throw ("Independent verification failed for " + $FailedResults.Count + " of " + $Repositories.Count + " repositories. Review the per-repository errors above.")
     }
 
     Write-Host "ALL FOUR BACKUP PACKAGES PASSED INDEPENDENT VERIFICATION." -ForegroundColor Green
