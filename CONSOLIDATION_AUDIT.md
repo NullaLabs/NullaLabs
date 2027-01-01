@@ -32,3 +32,11 @@ Append-only record for the public NullaLabs profile repository. New observations
 - The automatic `companion-telemetry.yml` workflow is scheduled and writes telemetry to the root; no manual run was initiated.
 - The new README heading preserves the existing section anchor and repository URL.
 - CI status for the resulting commit must be checked after the commit.
+
+
+## 2027-01-01 — PowerShell backup export correction
+
+- The user ran the committed full-backup exporter on Windows. KAPTURA mirror cloning and exact `main` tree export completed, but `Compress-Archive` rejected the temporary destination because its filename ended in `.partial` rather than `.zip`.
+- The run stopped at the first repository (KAPTURA); the other three exports were not started. No ZIP or SHA-256 sidecar was produced by this attempt.
+- Corrected the shared exporter to use `.partial.zip` for the temporary archive while retaining collision refusal, post-compression file-existence checking, final rename, and cleanup limited to the temporary artifact.
+- The correction is source-committed but still requires a fresh execution on the user's Windows workstation. No ZIP is claimed as generated or verified.
