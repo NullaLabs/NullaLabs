@@ -30,6 +30,16 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 The script creates one timestamped ZIP per repository and a separate `.sha256` file. It refuses to overwrite existing ZIPs and checks each recovery branch against its recorded SHA before packaging.
 
+## Exact source-byte preservation
+
+The exporter fixes Git's end-of-line behavior for every source archive operation:
+
+```powershell
+git -c core.autocrlf=input -c core.eol=lf --git-dir="$MirrorPath" archive --format=zip --output="$SnapshotArchive" refs/heads/main
+```
+
+This is required because `git archive` can apply CRLF conversion through `core.eol` even when `core.autocrlf=false`. The explicit `core.eol=lf` setting preserves the byte content of Git blobs in `source-snapshot/`. The combination was tested against the original `badge-clearance.svg` blob: the exported entry matched its Git blob SHA-1 and exact byte size (2466 bytes). This is a targeted reproduction; the complete four-repository export must still pass the independent verifier before it can be declared valid.
+
 ## Restore
 
 Inside a ZIP, `source-snapshot/` is the browsable `main` tree. The `_git-mirror/<repo>.git/` directory contains full Git history and refs. Clone from the mirror to restore a working repository:
