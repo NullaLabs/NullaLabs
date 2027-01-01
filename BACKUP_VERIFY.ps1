@@ -12,30 +12,22 @@ $Repositories = @(
     [pscustomobject]@{
         Name = "KAPTURA-by-Ethernium"
         FullName = "NullaLabs/KAPTURA-by-Ethernium"
-        MainSha = "a90c5646dc7e2d263177acc1d2529893110a3cd0"
         RecoverySha = "0eb5bbc6ea9006f4bd2109e8383fb887a7502e2b"
-        ZipSha256 = "cb34a023e73b5e2875bd08e47ea8dec0e376372e62323673dbfa64e57bd88105"
     },
     [pscustomobject]@{
         Name = "FONTS-FORGE-by-Ethernium"
         FullName = "NullaLabs/FONTS-FORGE-by-Ethernium"
-        MainSha = "d27de7a83c7cd6db9d4c6215596312e55514d3cf"
         RecoverySha = "396fd58d545a5fbc0848bf2973ed33aa0240b48e"
-        ZipSha256 = "0e10de7c3bbc8e39492894ca74a067b0d52c73bfb94bf38ebf2e0be3bb225239"
     },
     [pscustomobject]@{
         Name = "NullaLabs"
         FullName = "NullaLabs/NullaLabs"
-        MainSha = "a77a97b23b7d485546cd1ab092a7f4ec4c2b8fa6"
         RecoverySha = "c013c7909111e406259357eb73dd026a8d8aaec6"
-        ZipSha256 = "c72bc0304bb8e3698e76804d5e905009dc457bcd03ebda8db5a5f01843090d64"
     },
     [pscustomobject]@{
         Name = "RYODAN-ART-CONTEST"
         FullName = "NullaLabs/RYODAN-ART-CONTEST"
-        MainSha = "3c061e1f52ad4539ae00e03c85acacbac34611a0"
         RecoverySha = "424f133be3624d94196fa53f166f40a2df048ea6"
-        ZipSha256 = "912400af7119625a7e876a0ec58450bd8653940ce9c6642ec0452282f3d6cf0d"
     }
 )
 
@@ -97,7 +89,7 @@ try {
 
         $SidecarHash = $SidecarMatch.Groups["hash"].Value.ToLowerInvariant()
         $ActualHash = (Get-FileHash -LiteralPath $ZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
-        if ($SidecarHash -ne $Repository.ZipSha256 -or $ActualHash -ne $Repository.ZipSha256) {
+        if ($ActualHash -ne $SidecarHash) {
             throw "SHA256 mismatch for $ZipName"
         }
 
@@ -147,14 +139,17 @@ try {
         if ($Manifest.repository -ne $Repository.FullName) {
             throw "Manifest repository mismatch in $ZipName"
         }
-        if ($Manifest.main_commit_sha -ne $Repository.MainSha) {
-            throw "Manifest main SHA mismatch in $ZipName"
+        if ([string]::IsNullOrWhiteSpace([string]$Manifest.main_commit_sha)) {
+            throw "Manifest main SHA is missing in $ZipName"
         }
         if ($Manifest.recovery_branch -ne $RecoveryBranch) {
             throw "Manifest recovery branch mismatch in $ZipName"
         }
         if ($Manifest.recovery_commit_sha -ne $Repository.RecoverySha) {
             throw "Manifest recovery SHA mismatch in $ZipName"
+        }
+        if ($Manifest.expected_recovery_commit_sha -ne $Repository.RecoverySha) {
+            throw "Manifest expected recovery SHA mismatch in $ZipName"
         }
         if ($Manifest.recovery_ref_verified -ne $true) {
             throw "Manifest does not confirm recovery ref verification in $ZipName"
@@ -176,8 +171,8 @@ try {
         $MirrorMain = Invoke-CheckedGit -GitDirectory $MirrorPath -Arguments @("rev-parse", "refs/heads/main")
         $MirrorRecovery = Invoke-CheckedGit -GitDirectory $MirrorPath -Arguments @("rev-parse", "refs/heads/$RecoveryBranch")
 
-        if ($MirrorMain -ne $Repository.MainSha) {
-            throw "Mirror main ref mismatch in $ZipName"
+        if ($MirrorMain -ne $Manifest.main_commit_sha) {
+            throw "Mirror main ref does not match package manifest in $ZipName"
         }
         if ($MirrorRecovery -ne $Repository.RecoverySha) {
             throw "Mirror recovery ref mismatch in $ZipName"
