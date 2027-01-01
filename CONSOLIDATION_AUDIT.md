@@ -1,0 +1,34 @@
+# Consolidation Audit Log
+
+Append-only record for the public NullaLabs profile repository. New observations are added chronologically; this is not a release/version history.
+
+## 2027-01-01 — Public profile consolidation baseline
+
+### Baseline and recovery
+- Repository: `NullaLabs/NullaLabs`
+- Default branch: `main`
+- Pre-change commit: `c013c7909111e406259357eb73dd026a8d8aaec6`
+- Verified recovery branch: `backup/pre-consolidation-2027-01-01/main`
+- Recovery branch points to the exact pre-change commit SHA.
+- Recursive baseline tree: 175 entries; tree was not truncated.
+
+### Findings
+- The root is a GitHub profile README plus public identity assets and supporting maintenance utilities.
+- Four duplicate blob groups were detected; they may be compatibility aliases and were not deleted.
+- `update_companion.py` is invoked by `.github/workflows/companion-telemetry.yml`; moving it without changing the workflow would break scheduled telemetry.
+- The `scratch/` subtree contains experimental scripts and is not yet classified as disposable.
+- The latest observed scheduled telemetry runs completed successfully on the baseline commit.
+- The profile section for KAPTURA described its capabilities but did not identify the requested Synkron product identity.
+
+### Applied changes
+- Added `ASSET_CATALOG.md` to classify root resources, duplicate aliases, operational scripts, and relocation rules.
+- Updated the KAPTURA project heading in the README to identify it as “KAPTURA by Synkron”.
+- Added this append-only audit record.
+- No assets, scripts, workflows, demo code, or historical artifacts were moved or removed.
+
+### Validation and limits
+- The profile README contract workflow and public static site workflow were inspected.
+- The static deployment workflow and its push path filters were not manually dispatched.
+- The automatic `companion-telemetry.yml` workflow is scheduled and writes telemetry to the root; no manual run was initiated.
+- The new README heading preserves the existing section anchor and repository URL.
+- CI status for the resulting commit must be checked after the commit.

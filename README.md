@@ -87,7 +87,7 @@ source-available under its own license; it is not MIT.
 </td>
 <td width="58%" valign="middle">
 
-**Local-first capture studio, real browser transcoding & forensic optical inspection**
+**KAPTURA by Synkron — Local-first capture studio, real browser transcoding & forensic optical inspection**
 
 Unified local-first video studio combining two verified tiers with zero cloud uploads:
 
