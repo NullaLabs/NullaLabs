@@ -51,6 +51,33 @@ git -C .\KAPTURA-by-Ethernium checkout main
 
 The recovery branch can be checked out from that mirror after cloning.
 
+### Isolated restore verification
+
+After the four ZIPs pass `BACKUP_VERIFY.ps1`, run `BACKUP_RESTORE_VERIFY.ps1` to test actual Git restoration without writing into any source repository. The script:
+
+- verifies each ZIP against its SHA-256 sidecar;
+- extracts each package into a unique temporary directory;
+- creates an independent non-hardlinked working clone from the embedded bare mirror;
+- compares every mirrored branch and tag ref with the corresponding restored remote-tracking ref or tag;
+- checks out `main` and confirms its exact captured commit;
+- confirms the recovery branch SHA, runs `git fsck --full --no-reflogs`, and checks for a clean working tree;
+- removes only its own uniquely named temporary workspace.
+
+It does not push, contact GitHub, run workflows, alter the ZIPs or sidecars, or write into the user's backup directory beyond reading the selected files. The test requires additional temporary disk space because the restored clone is independent of the mirror.
+
+Run it against the verified 17:22 UTC set:
+
+```powershell
+$root = "$HOME\\NULLA_PUBLIC_BACKUPS"
+Invoke-WebRequest `
+  "https://raw.githubusercontent.com/NullaLabs/NullaLabs/276d29c61f9f8770b2e175aeebfe510ea2ff717c/BACKUP_RESTORE_VERIFY.ps1" `
+  -OutFile "$root\\BACKUP_RESTORE_VERIFY_20270101.ps1"
+
+& "$root\\BACKUP_RESTORE_VERIFY_20270101.ps1" `
+  -BackupRoot "$root\\ZIP" `
+  -RunStamp "20270101T172200Z"
+```
+
 ## Safety boundary
 
 The script only clones public repositories and packages local files. It does not push, change GitHub refs, run workflows, start runners, publish releases or deploy Pages. It does not overwrite previous backups.
