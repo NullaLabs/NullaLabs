@@ -40,3 +40,12 @@ Append-only record for the public NullaLabs profile repository. New observations
 - The run stopped at the first repository (KAPTURA); the other three exports were not started. No ZIP or SHA-256 sidecar was produced by this attempt.
 - Corrected the shared exporter to use `.partial.zip` for the temporary archive while retaining collision refusal, post-compression file-existence checking, final rename, and cleanup limited to the temporary artifact.
 - The correction is source-committed but still requires a fresh execution on the user's Windows workstation. No ZIP is claimed as generated or verified.
+
+## 2027-01-01 — Full ZIP backup generated
+
+- The user executed the corrected exporter on Windows. The console reported `Verified ZIP` and a SHA-256 sidecar for this repository.
+- Filename: `NullaLabs_PUBLIC_FULL_BACKUP_20270101T133132Z.zip`.
+- Captured `main` commit: `a77a97b23b7d485546cd1ab092a7f4ec4c2b8fa6`.
+- Recovery branch `backup/pre-consolidation-2027-01-01/main` passed the exporter's expected-SHA check at `c013c7909111e406259357eb73dd026a8d8aaec6`.
+- Reported SHA-256: `c72bc0304bb8e3698e76804d5e905009dc457bcd03ebda8db5a5f01843090d64`.
+- Local creation is recorded from the user's PowerShell transcript. Independent archive opening, sidecar comparison and mirror/tree inspection remain pending.
