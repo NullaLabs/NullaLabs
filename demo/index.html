@@ -803,6 +803,18 @@
     }
 
   </style>
+  <style id="rtl-scientific-layout">
+    /* Arabic UI: keep scientific notation and the IUPAC table in canonical LTR order. */
+    html[dir="rtl"] .pt-grid,
+    html[dir="rtl"] .pt-scroll,
+    html[dir="rtl"] .scientific-token {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    html[dir="rtl"] .hud-row {
+      flex-direction: row-reverse;
+    }
+  </style>
 </head>
 <body data-experience="basic">
   <canvas id="webgl-canvas" tabindex="0" data-i18n-aria-label="sceneLabel" aria-label="Interactive three-dimensional scientific scene"></canvas>
