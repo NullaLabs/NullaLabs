@@ -43,3 +43,4 @@ This is an educational and visualization tool, not a laboratory instrument, clin
 - [Organization profile](../README.md)
 - [Runtime architecture](ARCHITECTURE.md)
 - [Scientific method and evidence boundaries](SCIENTIFIC_METHOD.md)
+- [Contributing to the demo](CONTRIBUTING.md)
