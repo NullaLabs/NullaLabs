@@ -57,7 +57,7 @@ Download the verifier from the immutable commit that contains it:
 ```powershell
 $root = "$HOME\NULLA_PUBLIC_BACKUPS"
 Invoke-WebRequest `
-  "https://raw.githubusercontent.com/NullaLabs/NullaLabs/6ecd0faec2a4cbddb0130bbe55c3b00744a4a873/BACKUP_VERIFY.ps1" `
+  "https://raw.githubusercontent.com/NullaLabs/NullaLabs/e3606a3882039a705700d58d69cbda14ce8bb120/BACKUP_VERIFY.ps1" `
   -OutFile "$root\BACKUP_VERIFY.ps1"
 
 & "$root\BACKUP_VERIFY.ps1" -BackupRoot "$root\ZIP"
