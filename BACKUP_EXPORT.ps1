@@ -66,7 +66,7 @@ try {
 
         New-Item -ItemType Directory -Force -Path $SnapshotRoot, $MirrorContainer | Out-Null
         Write-Host "[$FullName] Exporting exact main tree ($MainSha)..."
-        & git --git-dir=$MirrorPath archive --format=zip --output=$SnapshotArchive refs/heads/main
+        & git -c core.autocrlf=input -c core.eol=lf "--git-dir=$MirrorPath" archive --format=zip --output=$SnapshotArchive refs/heads/main
         if ($LASTEXITCODE -ne 0) { throw "Main source archive failed for $FullName" }
         Expand-Archive -LiteralPath $SnapshotArchive -DestinationPath $SnapshotRoot -Force
 
