@@ -83,14 +83,146 @@ try {
         }
 
         $Sidecar = (Get-Content -LiteralPath $SidecarPath -Raw).Trim()
-        if ($Sidecar -notmatch '^(?<hash>[0-9a-fA-F]{64})\s+(?<name>.+)$') {
+        $SidecarMatch = [regex]::Match($Sidecar, '^(?<hash>[0-9a-fA-F]{64})\s+(?<name>.+)
+        $ActualHash = (Get-FileHash -LiteralPath $ZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+        if ($SidecarHash -ne $Repository.ZipSha256 -or $ActualHash -ne $Repository.ZipSha256) {
+            throw "SHA-256 mismatch for $ZipName. Sidecar=$SidecarHash Actual=$ActualHash Expected=$($Repository.ZipSha256)"
+        }
+
+        $Archive = [System.IO.Compression.ZipFile]::OpenRead($ZipPath)
+        try {
+            $EntryNames = @{}
+            foreach ($Entry in $Archive.Entries) {
+                $NormalizedName = $Entry.FullName.Replace('\', '/')
+                if ($NormalizedName.StartsWith('/') -or ($NormalizedName -split '/') -contains '..') {
+                    throw "Unsafe path found inside ZIP: $($Entry.FullName)"
+                }
+                $EntryNames[$NormalizedName] = $true
+            }
+
+            foreach ($RequiredEntry in @(
+                "BACKUP_PACKAGE_MANIFEST.json",
+                "BACKUP_README.txt",
+                "_git-mirror/$($Repository.Name).git/HEAD"
+            )) {
+                if (-not $EntryNames.ContainsKey($RequiredEntry)) {
+                    throw "Required ZIP entry is missing from $ZipName : $RequiredEntry"
+                }
+            }
+
+            if (-not ($EntryNames.Keys | Where-Object { $_ -like "source-snapshot/*" })) {
+                throw "The source-snapshot directory is empty or missing in $ZipName"
+            }
+        }
+        finally {
+            $Archive.Dispose()
+        }
+
+        $ExtractPath = Join-Path $VerifyRoot $Repository.Name
+        Expand-Archive -LiteralPath $ZipPath -DestinationPath $ExtractPath
+
+        $ManifestPath = Join-Path $ExtractPath "BACKUP_PACKAGE_MANIFEST.json"
+        $Manifest = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
+
+        if ($Manifest.repository -ne $Repository.FullName) {
+            throw "Repository identity mismatch inside $ZipName"
+        }
+        if ($Manifest.main_commit_sha -ne $Repository.MainSha) {
+            throw "Main commit in manifest does not match captured commit for $ZipName"
+        }
+        if ($Manifest.recovery_branch -ne $RecoveryBranch -or $Manifest.recovery_commit_sha -ne $Repository.RecoverySha) {
+            throw "Recovery reference in manifest does not match expected anchor for $ZipName"
+        }
+        if ($Manifest.recovery_ref_verified -ne $true -or $Manifest.includes_full_git_mirror -ne $true -or $Manifest.includes_main_source_snapshot -ne $true) {
+            throw "Manifest flags are incomplete or invalid for $ZipName"
+        }
+
+        $MirrorPath = Join-Path $ExtractPath ("_git-mirror\" + $Repository.Name + ".git")
+        $SnapshotPath = Join-Path $ExtractPath "source-snapshot"
+        if (-not (Test-Path -LiteralPath $MirrorPath -PathType Container)) {
+            throw "Bare Git mirror is missing in $ZipName"
+        }
+        if (-not (Test-Path -LiteralPath $SnapshotPath -PathType Container)) {
+            throw "Source snapshot is missing in $ZipName"
+        }
+
+        $MirrorMain = Invoke-CheckedGit -GitDirectory $MirrorPath -Arguments @("rev-parse", "refs/heads/main")
+        $MirrorRecovery = Invoke-CheckedGit -GitDirectory $MirrorPath -Arguments @("rev-parse", "refs/heads/$RecoveryBranch")
+        if ($MirrorMain -ne $Repository.MainSha) {
+            throw "Mirror main ref mismatch in $ZipName"
+        }
+        if ($MirrorRecovery -ne $Repository.RecoverySha) {
+            throw "Mirror recovery ref mismatch in $ZipName"
+        }
+
+        Write-Host "[$($Repository.FullName)] Running git fsck..." -ForegroundColor Cyan
+        $null = Invoke-CheckedGit -GitDirectory $MirrorPath -Arguments @("fsck", "--full", "--no-reflogs")
+
+        Write-Host "[$($Repository.FullName)] Comparing every source file to the captured Git tree..." -ForegroundColor Cyan
+        $TreeLines = & git "--git-dir=$MirrorPath" ls-tree -r --full-tree "refs/heads/main" 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            throw "Could not read the main tree in the mirror for $ZipName"
+        }
+
+        $ExpectedFiles = @{}
+        foreach ($Line in $TreeLines) {
+            if ([string]::IsNullOrWhiteSpace($Line)) { continue }
+            $TabIndex = $Line.IndexOf([char]9)
+            if ($TabIndex -lt 0) {
+                throw "Unexpected git ls-tree output in $ZipName"
+            }
+
+            $Metadata = $Line.Substring(0, $TabIndex) -split '\s+'
+            $RelativePath = $Line.Substring($TabIndex + 1)
+            if ($Metadata.Count -lt 3 -or $Metadata[1] -ne "blob") {
+                throw "Unexpected non-blob tree entry in $ZipName : $Line"
+            }
+            $ExpectedFiles[$RelativePath] = $Metadata[2]
+        }
+
+        $ActualFiles = @{}
+        Get-ChildItem -LiteralPath $SnapshotPath -Recurse -File -Force | ForEach-Object {
+            $RelativePath = $_.FullName.Substring($SnapshotPath.Length + 1).Replace('\', '/')
+            $ActualFiles[$RelativePath] = $_.FullName
+        }
+
+        $Missing = @($ExpectedFiles.Keys | Where-Object { -not $ActualFiles.ContainsKey($_) })
+        $Extra = @($ActualFiles.Keys | Where-Object { -not $ExpectedFiles.ContainsKey($_) })
+        if ($Missing.Count -gt 0 -or $Extra.Count -gt 0) {
+            throw "Source snapshot path mismatch in $ZipName. Missing=$($Missing.Count) Extra=$($Extra.Count)"
+        }
+
+        $VerifiedFiles = 0
+        foreach ($RelativePath in $ExpectedFiles.Keys) {
+            $FilePath = $ActualFiles[$RelativePath]
+            $ActualBlob = Invoke-CheckedGit -GitDirectory $MirrorPath -Arguments @("hash-object", "--no-filters", "--", $FilePath)
+            if ($ActualBlob -ne $ExpectedFiles[$RelativePath]) {
+                throw "Source content hash mismatch in $ZipName at: $RelativePath"
+            }
+            $VerifiedFiles++
+        }
+
+        Write-Host "[$($Repository.FullName)] PASS — SHA-256, ZIP structure, manifest, refs, git fsck and $VerifiedFiles source files verified." -ForegroundColor Green
+    }
+
+    Write-Host ""
+    Write-Host "ALL FOUR BACKUP PACKAGES PASSED INDEPENDENT VERIFICATION." -ForegroundColor Green
+    Write-Host "The ZIP files and their SHA-256 sidecars were read only; only a temporary verification workspace was created and then removed."
+}
+finally {
+    if (Test-Path -LiteralPath $VerifyRoot) {
+        Remove-Item -LiteralPath $VerifyRoot -Recurse -Force
+    }
+}
+)
+        if (-not $SidecarMatch.Success) {
             throw "Invalid SHA-256 sidecar format: $SidecarPath"
         }
-        if ($Matches.name -ne $ZipName) {
+        if ($SidecarMatch.Groups["name"].Value -ne $ZipName) {
             throw "Sidecar filename does not match ZIP: $SidecarPath"
         }
 
-        $SidecarHash = $Matches.hash.ToLowerInvariant()
+        $SidecarHash = $SidecarMatch.Groups["hash"].Value.ToLowerInvariant()
         $ActualHash = (Get-FileHash -LiteralPath $ZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
         if ($SidecarHash -ne $Repository.ZipSha256 -or $ActualHash -ne $Repository.ZipSha256) {
             throw "SHA-256 mismatch for $ZipName. Sidecar=$SidecarHash Actual=$ActualHash Expected=$($Repository.ZipSha256)"
