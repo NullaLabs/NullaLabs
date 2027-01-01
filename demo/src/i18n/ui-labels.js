@@ -20,5 +20,23 @@
     if(labels.length!==keys.length)throw new Error(`UI label count mismatch for ${locale}`);
     Object.assign(i18n.messages[locale],Object.fromEntries(keys.map((key,index)=>[key,labels[index]])));
   }
+
+  const onboardingCopy = {
+    es:{quickStartTitle:'INICIO RÁPIDO',quickStart:'Elige un elemento en la tabla periódica o inicia el tutorial guiado. Los modos Básico, Laboratorio y Datos muestran herramientas progresivamente.'},
+    en:{quickStartTitle:'QUICK START',quickStart:'Choose an element in the periodic table or start the guided tutorial. Basic, Laboratory and Data modes reveal tools progressively.'},
+    ja:{quickStartTitle:'クイックスタート',quickStart:'周期表から元素を選ぶか、ガイド付きチュートリアルを開始します。基本・ラボ・データの各モードでツールが段階的に表示されます。'},
+    ru:{quickStartTitle:'БЫСТРЫЙ СТАРТ',quickStart:'Выберите элемент в периодической таблице или запустите обучение. Режимы «Базовый», «Лаборатория» и «Данные» постепенно открывают инструменты.'},
+    zh:{quickStartTitle:'快速开始',quickStart:'从元素周期表中选择元素，或启动引导教程。基础、实验室和数据模式会逐步显示工具。'},
+    fr:{quickStartTitle:'PRISE EN MAIN',quickStart:'Choisissez un élément dans le tableau périodique ou lancez le tutoriel guidé. Les modes Base, Laboratoire et Données dévoilent progressivement les outils.'},
+    it:{quickStartTitle:'AVVIO RAPIDO',quickStart:'Scegli un elemento nella tavola periodica o avvia il tutorial guidato. Le modalità Base, Laboratorio e Dati mostrano gli strumenti progressivamente.'},
+    de:{quickStartTitle:'SCHNELLSTART',quickStart:'Wähle ein Element im Periodensystem oder starte das geführte Tutorial. Basis-, Labor- und Datenmodus zeigen Werkzeuge schrittweise.'},
+    pt:{quickStartTitle:'INÍCIO RÁPIDO',quickStart:'Escolha um elemento na tabela periódica ou inicie o tutorial guiado. Os modos Básico, Laboratório e Dados revelam ferramentas progressivamente.'},
+    ko:{quickStartTitle:'빠른 시작',quickStart:'주기율표에서 원소를 선택하거나 안내 튜토리얼을 시작하세요. 기본, 실험실, 데이터 모드에서 도구가 단계적으로 표시됩니다.'},
+    ar:{quickStartTitle:'بدء سريع',quickStart:'اختر عنصراً من الجدول الدوري أو ابدأ الدليل التفاعلي. تعرض أوضاع الأساسي والمختبر والبيانات الأدوات تدريجياً.'}
+  };
+  for(const [locale,copy] of Object.entries(onboardingCopy)) {
+    Object.assign(i18n.messages[locale],copy);
+  }
+
   root.NULLA_UI_LABEL_KEYS=Object.freeze(keys);
 })(globalThis);
