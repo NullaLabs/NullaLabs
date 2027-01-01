@@ -56,3 +56,10 @@ Append-only record for the public NullaLabs profile repository. New observations
 - The verifier checks expected ZIP SHA-256 values against the sidecars and recomputed hashes, validates ZIP entries and package manifests, extracts each archive into an isolated temporary directory, verifies `main` and recovery refs, runs `git fsck --full`, and checks each source snapshot file against the Git blob SHA recorded in the captured main tree.
 - The verifier is pinned to the four package names, captured commit IDs and hashes from the export run. It is not a generic verifier for future runs until those expected values are updated.
 - It has been committed and documented in `BACKUP_EXPORT.md`. It has not yet been executed on the Windows workstation; independent package validation remains pending.
+
+## 2027-01-01 — Verification script compatibility correction
+
+- A source review found that an intermediate edit to `BACKUP_VERIFY.ps1` had left duplicated/incomplete text. That intermediate script was not executed and is not the version to use.
+- Replaced the verifier file in full with a clean Windows PowerShell 5.1-compatible implementation and checked the published file has 146 lines, one sidecar parser, one Git tree parser, and one final verification marker.
+- Final verifier source commit: `e3606a3882039a705700d58d69cbda14ce8bb120`. `BACKUP_EXPORT.md` now points to this immutable commit.
+- The final verifier has not yet been executed on the user's workstation; all four ZIPs remain generated but independently unvalidated until it passes.
