@@ -773,6 +773,35 @@
       50% { opacity: 1; transform: scale(1.3); filter: brightness(1.35); }
     }
 
+  
+    /* Guided first-visit entry point and keyboard visibility */
+    .quick-start-guide {
+      margin:0 0 9px; padding:8px 10px;
+      border:1px solid rgba(0,240,255,.34); border-left:3px solid #00F0FF;
+      border-radius:9px; background:linear-gradient(120deg,rgba(0,240,255,.10),rgba(8,18,36,.34));
+      box-shadow:inset 0 1px 1px rgba(255,255,255,.18);
+    }
+    .quick-start-guide strong {
+      display:block; margin-bottom:4px; color:#8FFFE6;
+      font:800 8.5px 'Orbitron',sans-serif; letter-spacing:1px;
+    }
+    .quick-start-guide p {
+      color:rgba(255,255,255,.92); font:10px/1.5 'Fira Code',monospace;
+      text-shadow:0 1px 2px rgba(0,0,0,.8);
+    }
+    :where(button,a,input,select,textarea,[tabindex]):focus-visible {
+      outline:2px solid #8FFFE6 !important; outline-offset:3px !important;
+    }
+    .hud-header button,.experience-mode-btn,.hud-collapse-btn,.hud-restore-pill,.ios-crystal-btn {
+      min-height:34px;
+    }
+    #experience-mode-description { font-size:9.5px; line-height:1.5; }
+    @media (max-width:600px) {
+      .quick-start-guide { padding:7px 9px; }
+      .quick-start-guide p { font-size:9px; }
+      .experience-mode-btn { min-height:36px; font-size:8px; }
+    }
+
   </style>
 </head>
 <body data-experience="basic">
@@ -819,6 +848,10 @@
       <button class="experience-mode-btn" id="mode-science" role="radio" data-experience-mode="science" aria-checked="false" data-i18n="modeScience">DATOS</button>
     </div>
     <p id="experience-mode-description">Explora estructuras y reacciones con la información esencial visible.</p>
+    <section class="quick-start-guide" role="note" aria-labelledby="quick-start-title">
+      <strong id="quick-start-title" data-i18n="quickStartTitle">INICIO RÁPIDO</strong>
+      <p id="quick-start-copy" data-i18n="quickStart">Elige un elemento en la tabla periódica o inicia el tutorial guiado. Los modos Básico, Laboratorio y Datos muestran herramientas progresivamente.</p>
+    </section>
     <div class="hud-row"><span class="hud-label" data-i18n="assembly">ASSEMBLY</span><span class="hud-val" id="hud-name" aria-live="polite">B-DNA Double Helix</span></div>
     <div class="hud-row"><span class="hud-label" data-i18n="formulaLabel">FORMULA</span><span class="hud-val scientific-token" id="hud-formula">—</span></div>
     <div class="hud-row"><span class="hud-label" data-i18n="classLabel">CLASS</span><span class="hud-val" id="hud-class">—</span></div>
